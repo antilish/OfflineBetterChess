@@ -33,10 +33,10 @@ Kaynak ve yeniden derleme: `android/` klasörü. `index.html`, `style.css` veya 
 ## Ne yapar?
 
 - **Kurallar:** Yasal hamleler, rok, geçerken alma, piyon terfisi, şah / mat / pat, 50 hamle kuralı
-- **Kontroller:** Tıkla-oyna veya sürükle-bırak, hamle listesi, geri al, yeni oyun
+- **Kontroller:** Tıkla-oyna veya sürükle-bırak, hamle listesi, geri al, yeni oyun, **Maçı Başlat** (saat ve oyun bu düğmeyle başlar)
 - **Bot:** Kolay / orta / zor / **Hardcore** (derin arama + quiescence; “Bot düşünüyor…” ile UI donmaz)
 - **Saat:** 3+0, 3+2, 5+0, 10+0, 15+10, 20+0 veya sınırsız; süre bitince kayıp
-- **Özelleştirme:** 9 uygulama teması (Gece, Gündüz, Okyanus, Orman, Gül, Kum, Lavanta, Buz, Kömür), 8 taş takımı (Klasik, Dolgun, Kontur, Rozet, Minimal, Kutu, Harf, Kabartma), 11 tahta teması, arka plan fotoğrafı, koordinatlar, tahtayı çevir, Web Audio tık sesleri; tercihler `localStorage` ile hatırlanır
+- **Özelleştirme:** 9 uygulama teması (varsayılan Okyanus; Gece, Gündüz, Okyanus, Orman, Gül, Kum, Lavanta, Buz, Kömür), 8 taş takımı (Klasik, Dolgun, Kontur, Rozet, Minimal, Kutu, Harf, Kabartma), 11 tahta teması, arka plan fotoğrafı, koordinatlar, tahtayı çevir, Web Audio tık sesleri; tercihler `localStorage` ile hatırlanır
 - **Giriş ekranı:** Açılışta sade bir karşılama ekranı; “Ali Deniz tarafından yapıldı” yazısı burada yer alır
 - **Analiz:** Değerlendirme, en iyi hamle, kalite sınıflaması, oyun sonu raporu
 - **Arayüz:** Tamamen Türkçe, mobil uyumlu
@@ -52,7 +52,7 @@ F-Droid'e başvuru için kaynak kodun herkese açık bir Git deposunda olması g
 (ör. GitHub). Depoda bulunan F-Droid dosyaları:
 
 - `LICENSE`: GPL-3.0 lisans metni
-- `fastlane/metadata/android/en-US/`: kısa ve uzun açıklama, 512 px ikon, telefon ekran görüntüleri, sürüm notları (`changelogs/4.txt`)
+- `fastlane/metadata/android/en-US/`: kısa ve uzun açıklama, 512 px ikon, telefon ekran görüntüleri, sürüm notları (`changelogs/5.txt`)
 - `fdroid/com.aiekipsatranc.app.yml`: fdroiddata deposuna eklenecek derleme tarifi
 - `android/build-fdroid.sh`: F-Droid derleme sunucusunun kullandığı Linux betiği (imzasız APK üretir)
 - `android/make-single.pl`: `tek-dosya.html` dosyasını kaynaktan üreten Perl betiği (F-Droid tarafında Node gerekmez)
@@ -80,6 +80,9 @@ F-Droid sürümü F-Droid'in kendi imzasıyla imzalanır. Bu yüzden telefonda k
 
 ## Bu güncellemede eklenenler (özet)
 
+- Maçı Başlat düğmesi: tahta hazır gelir; saat ve oyun bu düğmeyle başlar
+- İlk açılışta varsayılan tema Okyanus (uygulama ve tahta)
+- Tahta geliştirildi: çerçeve, daha büyük taşlar, belirgin seçim, son hamle, şah ve yasal hamle işaretleri
 - Giriş ekranı: sade başlık, “Ali Deniz tarafından yapıldı” yazısı ve Başla düğmesi (emoji ve parlayan öğe yok)
 - Taş animasyonu: hamle eden taş (ve rokta kale) hedef kareye kayar; alınan taş söner
 - 8 taş takımı: Klasik, Dolgun, Kontur, Rozet, Minimal, Kutu, Harf, Kabartma

@@ -83,6 +83,7 @@
   let fullmove = 1;
   let undoStack = [];
   let moveRecords = [];
+  let matchStarted = false;
   let selected = null;
   let legalForSelected = [];
   let lastMove = null;
@@ -107,10 +108,10 @@
   let clockRaf = null;
 
   let pieceStyle = "classic";
-  let boardTheme = "amber";
+  let boardTheme = "ocean";
   const UI_THEMES = ["gece", "gunduz", "okyanus", "orman", "gul", "kum", "lavanta", "buz", "komur"];
   const BOARD_THEMES = ["amber", "wood", "forest", "slate", "mint", "ocean", "rose", "sand", "midnight", "marble", "walnut"];
-  let uiTheme = "gece";
+  let uiTheme = "okyanus";
   let bgImage = "";
   let showCoords = true;
   let soundEnabled = true;
@@ -1200,7 +1201,7 @@
   }
 
   function undo() {
-    if (botThinking || !undoStack.length) return;
+    if (!matchStarted || botThinking || !undoStack.length) return;
     botCancel = true;
     if (botTimer) {
       clearTimeout(botTimer);
@@ -1309,9 +1310,27 @@
     moveQuality.textContent = "Son hamle: —";
     endReport.textContent = "Oyun devam ediyor.";
 
+    matchStarted = false;
     initClocksFromControl();
     render();
     refreshStaticAnalysis();
+    syncStartButton();
+  }
+
+  function syncStartButton() {
+    const btn = $("btnStartMatch");
+    if (!btn) return;
+    btn.disabled = matchStarted;
+    btn.textContent = matchStarted ? "Maç başladı" : "Maçı Başlat";
+  }
+
+  function startMatch() {
+    if (matchStarted) return;
+    matchStarted = true;
+    selected = null;
+    legalForSelected = [];
+    syncStartButton();
+    render();
     startClockFor("w");
     maybeBotTurn();
   }
@@ -1378,7 +1397,7 @@
           const span = document.createElement("span");
           span.className = "piece " + p.c;
           span.textContent = pieceChar(p.c, p.t);
-          span.draggable = !botThinking && !gameOver && p.c === playerColor && turn === playerColor;
+          span.draggable = matchStarted && !botThinking && !gameOver && p.c === playerColor && turn === playerColor;
           span.addEventListener("dragstart", (e) => onDragStart(e, r, c));
           span.addEventListener("dragend", onDragEnd);
           sq.appendChild(span);
@@ -1412,9 +1431,13 @@
       if (endReason && endReport.textContent === "Oyun devam ediyor.") buildEndReport();
     } else {
       thinkingText.hidden = true;
-      const side = turn === "w" ? "Beyaz" : "Siyah";
-      const check = inCheck(turn) ? " — şah!" : "";
-      statusText.textContent = side + "ın sırası" + check;
+      if (!matchStarted) {
+        statusText.textContent = "Hazır — Maçı Başlat'a bas";
+      } else {
+        const side = turn === "w" ? "Beyaz" : "Siyah";
+        const check = inCheck(turn) ? " — şah!" : "";
+        statusText.textContent = side + "ın sırası" + check;
+      }
     }
 
     moveListEl.innerHTML = "";
@@ -1443,7 +1466,7 @@
   }
 
   function onDragStart(e, r, c) {
-    if (botThinking || gameOver || turn !== playerColor) {
+    if (!matchStarted || botThinking || gameOver || turn !== playerColor) {
       e.preventDefault();
       return;
     }
@@ -1474,6 +1497,7 @@
   }
 
   function onSquareClick(r, c) {
+    if (!matchStarted) return;
     if (botThinking || gameOver || pendingPromotion) return;
     if (turn !== playerColor) return;
 
@@ -1505,6 +1529,7 @@
   }
 
   function tryPlayerMove(fr, fc, tr, tc) {
+    if (!matchStarted) return;
     const candidates = allLegalMoves(turn).filter(
       (m) => m.from.r === fr && m.from.c === fc && m.to.r === tr && m.to.c === tc
     );
@@ -1545,7 +1570,7 @@
   }
 
   function maybeBotTurn() {
-    if (gameOver || botThinking) return;
+    if (!matchStarted || gameOver || botThinking) return;
     if (turn === playerColor) return;
     botThinking = true;
     botCancel = false;
@@ -1609,6 +1634,7 @@
     document.body.classList.remove("intro-open");
     newGame();
   });
+  $("btnStartMatch").addEventListener("click", startMatch);
   $("btnNew").addEventListener("click", newGame);
   $("btnUndo").addEventListener("click", undo);
   $("playerColor").addEventListener("change", () => {

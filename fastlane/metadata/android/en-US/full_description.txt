@@ -7,6 +7,7 @@ geçerlidir: rok, geçerken alma, piyon terfisi, şah, mat ve pat.
 Özellikler:
 * Dört zorluk seviyesi: Kolay, Orta, Zor ve Hardcore
 * Satranç saati: sınırsız, 3+0, 3+2, 5+0, 10+0, 15+10 ve 20+0
+* "Maçı Başlat" düğmesi: saat ve oyun onunla başlar
 * Geri al, hamle listesi, yeni oyun ve oyun sonu analizi
 * 9 uygulama teması, 11 tahta teması ve 8 taş takımı
 * Arka plana kendi fotoğrafınızı koyabilirsiniz

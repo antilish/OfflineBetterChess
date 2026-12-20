@@ -1,0 +1,5 @@
+Sürüm 1.4:
+* "Maçı Başlat" düğmesi: tahta hazır gelir; saat ve oyun bu düğmeyle başlar
+* İlk açılışta varsayılan tema Okyanus (uygulama ve tahta)
+* Tahta geliştirildi: çerçeve, daha büyük taşlar, belirgin seçim, son hamle, şah ve yasal hamle işaretleri
+* Hamle listesi numaraları düzeltildi

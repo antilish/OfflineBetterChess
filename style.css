@@ -17,7 +17,7 @@
   --dark-sq: #e07a3a;
   --board-ring: #4a3426;
   --highlight: rgba(255, 214, 90, 0.42);
-  --last-move: rgba(86, 148, 255, 0.3);
+  --last-move: rgba(86, 148, 255, 0.36);
   --check: rgba(226, 66, 66, 0.5);
   --legal: rgba(20, 20, 20, 0.36);
 
@@ -731,9 +731,9 @@ body.has-bg .intro {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   grid-template-rows: repeat(8, 1fr);
-  border-radius: 10px;
+  border: clamp(3px, 1vw, 5px) solid var(--board-ring);
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 0 0 2px var(--board-ring);
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
@@ -744,10 +744,16 @@ body.has-bg .intro {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: clamp(1.5rem, 6.2vw, 3.05rem);
+  font-size: clamp(1.6rem, 7vw, 3.25rem);
   cursor: pointer;
   min-width: 0;
   min-height: 0;
+}
+
+@media (hover: hover) {
+  .sq:hover {
+    filter: brightness(1.04);
+  }
 }
 
 .sq.light {
@@ -758,23 +764,26 @@ body.has-bg .intro {
   background: var(--dark-sq);
 }
 
-.sq.selected {
-  box-shadow: inset 0 0 0 999px var(--highlight);
-}
-
 .sq.last {
   box-shadow: inset 0 0 0 999px var(--last-move);
 }
 
+.sq.selected {
+  box-shadow: inset 0 0 0 999px var(--highlight);
+  outline: 3px solid var(--accent-soft);
+  outline-offset: -3px;
+  z-index: 2;
+}
+
 .sq.check {
-  box-shadow: inset 0 0 0 999px var(--check);
+  box-shadow: inset 0 0 0 3px rgba(190, 40, 40, 0.9), inset 0 0 0 999px var(--check);
 }
 
 .sq .coord {
   position: absolute;
-  font-size: 0.6rem;
+  font-size: 0.64rem;
   font-weight: 700;
-  opacity: 0.75;
+  opacity: 0.85;
   pointer-events: none;
   font-family: var(--font);
 }
@@ -793,8 +802,8 @@ body.hide-coords .sq .coord {
   top: 2px;
 }
 
-.sq.light .coord { color: rgba(0, 0, 0, 0.5); }
-.sq.dark .coord { color: rgba(255, 255, 255, 0.72); }
+.sq.light .coord { color: rgba(0, 0, 0, 0.55); }
+.sq.dark .coord { color: rgba(255, 255, 255, 0.82); }
 
 /* ---------- Taşlar: ortak ---------- */
 .piece {
@@ -975,21 +984,29 @@ body[data-pieces="relief"] .piece.b {
 /* Yasal hamle işaretleri */
 .dot {
   position: absolute;
-  width: 26%;
-  height: 26%;
+  width: 28%;
+  height: 28%;
   border-radius: 50%;
-  background: var(--legal);
+  background: rgba(15, 25, 25, 0.32);
   pointer-events: none;
   z-index: 0;
 }
 
+.sq.dark .dot {
+  background: rgba(255, 255, 255, 0.42);
+}
+
 .capture-ring {
   position: absolute;
-  inset: 8%;
+  inset: 7%;
   border-radius: 50%;
-  border: 4px solid var(--legal);
+  border: 4px solid rgba(15, 25, 25, 0.32);
   pointer-events: none;
   z-index: 0;
+}
+
+.sq.dark .capture-ring {
+  border-color: rgba(255, 255, 255, 0.42);
 }
 
 /* ---------- Analiz ---------- */
