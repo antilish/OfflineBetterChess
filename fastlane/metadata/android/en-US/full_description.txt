@@ -5,6 +5,8 @@ Bilgisayara karşı tek başınıza oynarsınız. Satrancın tüm kuralları
 geçerlidir: rok, geçerken alma, piyon terfisi, şah, mat ve pat.
 
 Özellikler:
+* İlk açılışta dil seçimi (Türkçe / English) ve isim; girişte "Hoş geldiniz, isim"
+* Türkçe ve İngilizce arayüz
 * Dört zorluk seviyesi: Kolay, Orta, Zor ve Hardcore
 * Satranç saati: sınırsız, 3+0, 3+2, 5+0, 10+0, 15+10 ve 20+0
 * "Maçı Başlat" düğmesi: saat ve oyun onunla başlar

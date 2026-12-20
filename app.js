@@ -75,6 +75,290 @@
     "20+0": { base: 20 * 60 * 1000, inc: 0, label: "20+0" },
   };
 
+  const I18N = {
+    tr: {
+      pageTitle: "OfflineBetterChess — Bilgisayara Karşı",
+      introSub: "Bilgisayara karşı oyna",
+      credit: "Ali Deniz tarafından yapıldı",
+      start: "Başla",
+      tagline: "Bilgisayara karşı · çevrimdışı",
+      newGame: "Yeni Oyun",
+      newGameBtn: "Yeni Oyun",
+      undo: "Geri Al",
+      color: "Renk",
+      white: "Beyaz",
+      black: "Siyah",
+      difficulty: "Zorluk",
+      diffEasy: "Kolay",
+      diffMedium: "Orta",
+      diffHard: "Zor",
+      diffHardcore: "Hardcore",
+      time: "Süre",
+      tcUnlimited: "Sınırsız",
+      startMatch: "Maçı Başlat",
+      matchStarted: "Maç başladı",
+      clock: "Saat",
+      statusTitle: "Durum",
+      statusWhiteToMove: "Beyazın sırası",
+      statusBlackToMove: "Siyahın sırası",
+      botThinking: "Bot düşünüyor…",
+      capturedWhite: "Beyaz aldı",
+      capturedBlack: "Siyah aldı",
+      appearance: "Görünüm",
+      language: "Dil",
+      uiTheme: "Uygulama teması",
+      boardTheme: "Tahta teması",
+      pieceStyle: "Taş takımı",
+      bgPhoto: "Arka plan fotoğrafı",
+      choosePhoto: "Fotoğraf seç",
+      remove: "Kaldır",
+      noPhoto: "Fotoğraf yok",
+      coordinates: "Koordinatlar",
+      sound: "Ses",
+      flipBoard: "Tahtayı çevir",
+      moveListTitle: "Hamle Listesi",
+      boardLabel: "Satranç tahtası",
+      promotion: "Terfi",
+      choosePiece: "Taşınızı seçin:",
+      analysisTitle: "Analiz",
+      evalDash: "Değerlendirme: —",
+      bestMoveDash: "En iyi hamle: —",
+      lastMoveDash: "Son hamle: —",
+      moveNotes: "Hamle Notları",
+      endReportTitle: "Oyun Sonu Raporu",
+      gameContinues: "Oyun devam ediyor.",
+      footer: "İnternetsiz çalışır · tıkla-oyna veya sürükle-bırak",
+      chooseLanguage: "Dil seçin",
+      yourName: "Adınız",
+      namePlaceholder: "Adınız",
+      nameHint: "Lütfen adınızı yazın.",
+      welcome: "Hoş geldiniz, {name}",
+      ui_gece: "Gece",
+      ui_gunduz: "Gündüz",
+      ui_okyanus: "Okyanus",
+      ui_orman: "Orman",
+      ui_gul: "Gül",
+      ui_kum: "Kum",
+      ui_lavanta: "Lavanta",
+      ui_buz: "Buz",
+      ui_komur: "Kömür",
+      board_amber: "Turuncu",
+      board_wood: "Ahşap",
+      board_forest: "Orman",
+      board_slate: "Arduvaz",
+      board_mint: "Nane",
+      board_ocean: "Okyanus",
+      board_rose: "Gül",
+      board_sand: "Kum",
+      board_midnight: "Gece Mavisi",
+      board_marble: "Mermer",
+      board_walnut: "Ceviz",
+      pieces_classic: "Klasik",
+      pieces_solid: "Dolgun",
+      pieces_outline: "Kontur",
+      pieces_modern: "Rozet",
+      pieces_minimal: "Minimal",
+      pieces_tile: "Kutu",
+      pieces_letter: "Harf",
+      pieces_relief: "Kabartma",
+      q_brilliant_l: "En iyi",
+      q_brilliant_t: "Motorun önerdiği hamle.",
+      q_good_l: "İyi",
+      q_good_t: "Neredeyse en iyi seviye.",
+      q_ok_l: "Normal",
+      q_ok_t: "Kabul edilebilir hamle.",
+      q_bad_l: "Zayıf",
+      q_bad_t: "Daha iyi seçenekler vardı.",
+      q_mistake_l: "Hata",
+      q_mistake_t: "Ciddi değerlendirme kaybı.",
+      whoYou: "Siz",
+      whoBot: "Bot",
+      suggestion: "Öneri: {m}",
+      evalPrefix: "Değerlendirme: ",
+      evalWhite: "Beyaz avantajlı (+{p})",
+      evalBlack: "Siyah avantajlı ({p})",
+      evalBalanced: "Dengeli ({p})",
+      bestMoveSide: "En iyi hamle ({side}): ",
+      sideWLower: "beyaz",
+      sideBLower: "siyah",
+      lastMovePrefix: "Son hamle: ",
+      statusCheckSuffix: " — şah!",
+      statusReady: "Hazır — Maçı Başlat'a bas",
+      statusWinMat: "{winner} kazandı — şah mat!",
+      statusStalemate: "Pat — berabere",
+      statusDraw50: "Berabere — 50 hamle kuralı",
+      statusWonTimeout: "{winner} kazandı — {loser} süresi bitti",
+      statusOver: "Oyun bitti",
+      photoCustom: "Özel fotoğraf",
+      photoNone: "Fotoğraf yok",
+      imgReadErr: "Görsel okunamadı",
+      imgChooseErr: "Görsel dosyası seçin",
+      loading: "Yükleniyor…",
+      imgLoadErr: "Fotoğraf yüklenemedi",
+      reportWinMat: "{winner} kazandı (şah mat). {loser} mat oldu.",
+      reportDrawStalemate: "Oyun berabere (pat).",
+      reportDraw50: "Oyun berabere (50 hamle kuralı).",
+      reportWinTime: "{winner} kazandı (süre). {loser} süreyi kaybetti.",
+      reportOver: "Oyun bitti.",
+      reportNoMistakes: "Belirgin bir hata kaydedilmedi; oyun dengeli geçti.",
+      reportMistakesHead: "Zayıf/hatalı hamleler:\n",
+      reportLine: "{i}) {who}: {move} ({label}). Öneri: {best}",
+      reportSummary: "\nÖzet: Siz {p} zayıf hamle, bot {b} zayıf hamle yaptı.",
+    },
+    en: {
+      pageTitle: "OfflineBetterChess — Play vs Computer",
+      introSub: "Play against the computer",
+      credit: "Made by Ali Deniz",
+      start: "Start",
+      tagline: "vs computer · offline",
+      newGame: "New Game",
+      newGameBtn: "New Game",
+      undo: "Undo",
+      color: "Color",
+      white: "White",
+      black: "Black",
+      difficulty: "Difficulty",
+      diffEasy: "Easy",
+      diffMedium: "Medium",
+      diffHard: "Hard",
+      diffHardcore: "Hardcore",
+      time: "Time",
+      tcUnlimited: "Unlimited",
+      startMatch: "Start Match",
+      matchStarted: "Match started",
+      clock: "Clock",
+      statusTitle: "Status",
+      statusWhiteToMove: "White to move",
+      statusBlackToMove: "Black to move",
+      botThinking: "The bot is thinking…",
+      capturedWhite: "White captured",
+      capturedBlack: "Black captured",
+      appearance: "Appearance",
+      language: "Language",
+      uiTheme: "App theme",
+      boardTheme: "Board theme",
+      pieceStyle: "Piece set",
+      bgPhoto: "Background photo",
+      choosePhoto: "Choose photo",
+      remove: "Remove",
+      noPhoto: "No photo",
+      coordinates: "Coordinates",
+      sound: "Sound",
+      flipBoard: "Flip board",
+      moveListTitle: "Move List",
+      boardLabel: "Chess board",
+      promotion: "Promotion",
+      choosePiece: "Choose your piece:",
+      analysisTitle: "Analysis",
+      evalDash: "Evaluation: —",
+      bestMoveDash: "Best move: —",
+      lastMoveDash: "Last move: —",
+      moveNotes: "Move Notes",
+      endReportTitle: "End-of-Game Report",
+      gameContinues: "Game in progress.",
+      footer: "Works offline · tap-to-move or drag-and-drop",
+      chooseLanguage: "Choose language",
+      yourName: "Your name",
+      namePlaceholder: "Your name",
+      nameHint: "Please enter your name.",
+      welcome: "Welcome, {name}",
+      ui_gece: "Night",
+      ui_gunduz: "Day",
+      ui_okyanus: "Ocean",
+      ui_orman: "Forest",
+      ui_gul: "Rose",
+      ui_kum: "Sand",
+      ui_lavanta: "Lavender",
+      ui_buz: "Ice",
+      ui_komur: "Coal",
+      board_amber: "Orange",
+      board_wood: "Wood",
+      board_forest: "Forest",
+      board_slate: "Slate",
+      board_mint: "Mint",
+      board_ocean: "Ocean",
+      board_rose: "Rose",
+      board_sand: "Sand",
+      board_midnight: "Midnight",
+      board_marble: "Marble",
+      board_walnut: "Walnut",
+      pieces_classic: "Classic",
+      pieces_solid: "Solid",
+      pieces_outline: "Outline",
+      pieces_modern: "Badge",
+      pieces_minimal: "Minimal",
+      pieces_tile: "Tile",
+      pieces_letter: "Letter",
+      pieces_relief: "Relief",
+      q_brilliant_l: "Best",
+      q_brilliant_t: "The engine's suggested move.",
+      q_good_l: "Good",
+      q_good_t: "Almost the best move.",
+      q_ok_l: "OK",
+      q_ok_t: "An acceptable move.",
+      q_bad_l: "Weak",
+      q_bad_t: "Better options were available.",
+      q_mistake_l: "Mistake",
+      q_mistake_t: "A serious loss of evaluation.",
+      whoYou: "You",
+      whoBot: "Bot",
+      suggestion: "Suggestion: {m}",
+      evalPrefix: "Evaluation: ",
+      evalWhite: "White is better (+{p})",
+      evalBlack: "Black is better ({p})",
+      evalBalanced: "Balanced ({p})",
+      bestMoveSide: "Best move ({side}): ",
+      sideWLower: "white",
+      sideBLower: "black",
+      lastMovePrefix: "Last move: ",
+      statusCheckSuffix: " — check!",
+      statusReady: "Ready — press Start Match",
+      statusWinMat: "{winner} won — checkmate!",
+      statusStalemate: "Stalemate — draw",
+      statusDraw50: "Draw — 50-move rule",
+      statusWonTimeout: "{winner} won — {loser} ran out of time",
+      statusOver: "Game over",
+      photoCustom: "Custom photo",
+      photoNone: "No photo",
+      imgReadErr: "Could not read the image",
+      imgChooseErr: "Choose an image file",
+      loading: "Loading…",
+      imgLoadErr: "Could not load the photo",
+      reportWinMat: "{winner} won (checkmate). {loser} was checkmated.",
+      reportDrawStalemate: "The game is a draw (stalemate).",
+      reportDraw50: "The game is a draw (50-move rule).",
+      reportWinTime: "{winner} won on time. {loser} ran out of time.",
+      reportOver: "Game over.",
+      reportNoMistakes: "No clear mistakes were recorded; the game was balanced.",
+      reportMistakesHead: "Weak/mistaken moves:\n",
+      reportLine: "{i}) {who}: {move} ({label}). Suggestion: {best}",
+      reportSummary: "\nSummary: You made {p} weak moves, the bot made {b} weak moves.",
+    },
+  };
+
+  function t(key, vars) {
+    const dict = I18N[lang] || I18N.tr;
+    let s = dict[key];
+    if (s === undefined) s = I18N.tr[key];
+    if (s === undefined) s = key;
+    if (vars) {
+      for (const k in vars) s = s.split("{" + k + "}").join(String(vars[k]));
+    }
+    return s;
+  }
+
+  function qLabel(key) {
+    return t("q_" + key + "_l");
+  }
+
+  function qText(key) {
+    return t("q_" + key + "_t");
+  }
+
+  function sideName(color) {
+    return color === "w" ? t("white") : t("black");
+  }
+
   let board = [];
   let turn = "w";
   let castling = { wK: true, wQ: true, bK: true, bQ: true };
@@ -112,6 +396,8 @@
   const UI_THEMES = ["gece", "gunduz", "okyanus", "orman", "gul", "kum", "lavanta", "buz", "komur"];
   const BOARD_THEMES = ["amber", "wood", "forest", "slate", "mint", "ocean", "rose", "sand", "midnight", "marble", "walnut"];
   let uiTheme = "okyanus";
+  let lang = "tr";
+  let playerName = "";
   let bgImage = "";
   let showCoords = true;
   let soundEnabled = true;
@@ -654,23 +940,21 @@
   }
 
   function classifyQuality(played, bestMove, beforeEval, afterPlayed, afterBest, color) {
-    if (bestMove && sameMove(played, bestMove)) {
-      return { key: "brilliant", label: "En iyi", text: "Motorun önerdiği hamle." };
-    }
+    if (bestMove && sameMove(played, bestMove)) return { key: "brilliant" };
     const playedGain = color === "w" ? afterPlayed - beforeEval : beforeEval - afterPlayed;
     const bestGain = color === "w" ? afterBest - beforeEval : beforeEval - afterBest;
     const loss = bestGain - playedGain;
-    if (loss <= 20) return { key: "good", label: "İyi", text: "Neredeyse en iyi seviye." };
-    if (loss <= 60) return { key: "ok", label: "Normal", text: "Kabul edilebilir hamle." };
-    if (loss <= 150) return { key: "bad", label: "Zayıf", text: "Daha iyi seçenekler vardı." };
-    return { key: "mistake", label: "Hata", text: "Ciddi değerlendirme kaybı." };
+    if (loss <= 20) return { key: "good" };
+    if (loss <= 60) return { key: "ok" };
+    if (loss <= 150) return { key: "bad" };
+    return { key: "mistake" };
   }
 
   function formatEval(score) {
     const pawns = (score / 100).toFixed(2);
-    if (score > 40) return "Beyaz avantajlı (+" + pawns + ")";
-    if (score < -40) return "Siyah avantajlı (" + pawns + ")";
-    return "Dengeli (" + (score >= 0 ? "+" : "") + pawns + ")";
+    if (score > 40) return t("evalWhite", { p: pawns });
+    if (score < -40) return t("evalBlack", { p: pawns });
+    return t("evalBalanced", { p: (score >= 0 ? "+" : "") + pawns });
   }
 
   /* ---------- Clock ---------- */
@@ -763,9 +1047,9 @@
       botTimer = null;
     }
     pauseClock();
-    const winner = loser === "w" ? "Siyah" : "Beyaz";
-    const loserName = loser === "w" ? "Beyaz" : "Siyah";
-    statusText.textContent = winner + " kazandı — " + loserName + " süresi bitti";
+    const winner = sideName(loser === "w" ? "b" : "w");
+    const loserName = sideName(loser);
+    statusText.textContent = t("statusWonTimeout", { winner, loser: loserName });
     buildEndReport();
     render();
   }
@@ -849,6 +1133,8 @@
       if (p.timeControlKey && TIME_CONTROLS[p.timeControlKey]) timeControlKey = p.timeControlKey;
       if (p.playerColor === "w" || p.playerColor === "b") playerColor = p.playerColor;
       if (typeof p.bgImage === "string" && p.bgImage.startsWith("data:image/")) bgImage = p.bgImage;
+      if (p.lang === "tr" || p.lang === "en") lang = p.lang;
+      if (typeof p.playerName === "string") playerName = p.playerName.trim().slice(0, 24);
     } catch (_) { /* ignore */ }
   }
 
@@ -864,6 +1150,8 @@
       timeControlKey,
       playerColor,
       bgImage,
+      lang,
+      playerName,
     };
     try {
       localStorage.setItem(PREFS_KEY, JSON.stringify(data));
@@ -885,7 +1173,7 @@
     const removeBtn = $("btnBgRemove");
     if (removeBtn) removeBtn.disabled = !has;
     const nameEl = $("bgPhotoName");
-    if (nameEl) nameEl.textContent = has ? "Özel fotoğraf" : "Fotoğraf yok";
+    if (nameEl) nameEl.textContent = has ? t("photoCustom") : t("photoNone");
   }
 
   function compressImage(file) {
@@ -914,7 +1202,7 @@
       };
       img.onerror = () => {
         URL.revokeObjectURL(url);
-        reject(new Error("Görsel okunamadı"));
+        reject(new Error(t("imgReadErr")));
       };
       img.src = url;
     });
@@ -1126,77 +1414,81 @@
     const botMistakes = mistakes.filter((r) => r.byBot);
     let result = "";
     if (endReason === "mat") {
-      const winner = opp(turn) === "w" ? "Beyaz" : "Siyah";
-      const loser = turn === "w" ? "Beyaz" : "Siyah";
-      result = winner + " kazandı (şah mat). " + loser + " mat oldu.";
+      result = t("reportWinMat", { winner: sideName(opp(turn)), loser: sideName(turn) });
     } else if (endReason === "pat") {
-      result = "Oyun berabere (pat).";
+      result = t("reportDrawStalemate");
     } else if (endReason === "elli_hamle") {
-      result = "Oyun berabere (50 hamle kuralı).";
+      result = t("reportDraw50");
     } else if (endReason === "sure") {
-      const loser = whiteMs <= 0 ? "Beyaz" : "Siyah";
-      const winner = whiteMs <= 0 ? "Siyah" : "Beyaz";
-      result = winner + " kazandı (süre). " + loser + " süreyi kaybetti.";
+      result = t("reportWinTime", {
+        winner: sideName(whiteMs <= 0 ? "b" : "w"),
+        loser: sideName(whiteMs <= 0 ? "w" : "b"),
+      });
     } else {
-      result = "Oyun bitti.";
+      result = t("reportOver");
     }
 
     let detail = result + "\n\n";
     if (!mistakes.length) {
-      detail += "Belirgin bir hata kaydedilmedi; oyun dengeli geçti.";
+      detail += t("reportNoMistakes");
     } else {
-      detail += "Zayıf/hatalı hamleler:\n";
+      detail += t("reportMistakesHead");
       mistakes.slice(0, 8).forEach((r, i) => {
-        const who = r.byBot ? "Bot" : "Siz";
-        detail += (i + 1) + ") " + who + ": " + r.notation + " (" + r.quality.label + "). Öneri: " + r.bestNotation + "\n";
+        detail += t("reportLine", {
+          i: i + 1,
+          who: r.byBot ? t("whoBot") : t("whoYou"),
+          move: r.notation,
+          label: qLabel(r.quality.key),
+          best: r.bestNotation,
+        }) + "\n";
       });
-      detail += "\nÖzet: Siz " + playerMistakes.length + " zayıf hamle, bot " + botMistakes.length + " zayıf hamle yaptı.";
+      detail += t("reportSummary", { p: playerMistakes.length, b: botMistakes.length });
     }
     endReport.textContent = detail;
   }
 
   function updateAnalysis(record) {
-    evalText.textContent = "Değerlendirme: " + formatEval(evaluate(board));
+    evalText.textContent = t("evalPrefix") + formatEval(evaluate(board));
     const side = turn;
     if (!gameOver) {
       const hintDepth = Math.min(2, Math.max(1, DIFFICULTY[difficulty].depth));
       const hint = searchBest(side, hintDepth);
       if (hint.move) {
         bestMoveText.textContent =
-          "En iyi hamle (" + (side === "w" ? "beyaz" : "siyah") + "): " +
+          t("bestMoveSide", { side: side === "w" ? t("sideWLower") : t("sideBLower") }) +
           algebraic(hint.move, board, side, castling, ep);
       } else {
-        bestMoveText.textContent = "En iyi hamle: —";
+        bestMoveText.textContent = t("bestMoveDash");
       }
     } else {
-      bestMoveText.textContent = "En iyi hamle: —";
+      bestMoveText.textContent = t("bestMoveDash");
     }
 
     moveQuality.className = "quality " + record.quality.key;
     moveQuality.textContent =
-      "Son hamle: " + record.notation + " — " + record.quality.label + ". " + record.quality.text +
-      (record.bestNotation !== record.notation ? " (Öneri: " + record.bestNotation + ")" : "");
+      t("lastMovePrefix") + record.notation + " — " + qLabel(record.quality.key) + ". " + qText(record.quality.key) +
+      (record.bestNotation !== record.notation ? " (" + t("suggestion", { m: record.bestNotation }) + ")" : "");
 
     const li = document.createElement("li");
-    const who = record.byBot ? "Bot" : "Siz";
-    li.textContent = who + " " + record.notation + " → " + record.quality.label;
+    const who = record.byBot ? t("whoBot") : t("whoYou");
+    li.textContent = who + " " + record.notation + " → " + qLabel(record.quality.key);
     analysisLog.prepend(li);
   }
 
   function refreshStaticAnalysis() {
-    evalText.textContent = "Değerlendirme: " + formatEval(evaluate(board));
+    evalText.textContent = t("evalPrefix") + formatEval(evaluate(board));
     if (gameOver) {
-      bestMoveText.textContent = "En iyi hamle: —";
+      bestMoveText.textContent = t("bestMoveDash");
       return;
     }
     const hintDepth = Math.min(2, Math.max(1, DIFFICULTY[difficulty].depth));
     const hint = searchBest(turn, hintDepth);
     if (hint.move) {
       bestMoveText.textContent =
-        "En iyi hamle (" + (turn === "w" ? "beyaz" : "siyah") + "): " +
+        t("bestMoveSide", { side: turn === "w" ? t("sideWLower") : t("sideBLower") }) +
         algebraic(hint.move, board, turn, castling, ep);
     } else {
-      bestMoveText.textContent = "En iyi hamle: —";
+      bestMoveText.textContent = t("bestMoveDash");
     }
   }
 
@@ -1253,23 +1545,23 @@
       const li = document.createElement("li");
       li.className = r.quality.key;
       const num = Math.floor(idx / 2) + 1;
-      li.textContent = (r.color === "w" ? num + ". " : "") + r.notation + " (" + r.quality.label + ")";
+      li.textContent = (r.color === "w" ? num + ". " : "") + r.notation + " (" + qLabel(r.quality.key) + ")";
       moveListEl.appendChild(li);
 
       const al = document.createElement("li");
-      al.textContent = (r.byBot ? "Bot" : "Siz") + " " + r.notation + " → " + r.quality.label;
+      al.textContent = (r.byBot ? t("whoBot") : t("whoYou")) + " " + r.notation + " → " + qLabel(r.quality.key);
       analysisLog.prepend(al);
     });
     if (moveRecords.length) {
       const last = moveRecords[moveRecords.length - 1];
       moveQuality.className = "quality " + last.quality.key;
-      moveQuality.textContent = "Son hamle: " + last.notation + " — " + last.quality.label + ". " + last.quality.text;
+      moveQuality.textContent = t("lastMovePrefix") + last.notation + " — " + qLabel(last.quality.key) + ". " + qText(last.quality.key);
     } else {
       moveQuality.className = "quality";
-      moveQuality.textContent = "Son hamle: —";
+      moveQuality.textContent = t("lastMoveDash");
     }
     if (gameOver) buildEndReport();
-    else endReport.textContent = "Oyun devam ediyor.";
+    else endReport.textContent = t("gameContinues");
     refreshStaticAnalysis();
   }
 
@@ -1307,8 +1599,8 @@
     moveListEl.innerHTML = "";
     analysisLog.innerHTML = "";
     moveQuality.className = "quality";
-    moveQuality.textContent = "Son hamle: —";
-    endReport.textContent = "Oyun devam ediyor.";
+    moveQuality.textContent = t("lastMoveDash");
+    endReport.textContent = t("gameContinues");
 
     matchStarted = false;
     initClocksFromControl();
@@ -1321,7 +1613,7 @@
     const btn = $("btnStartMatch");
     if (!btn) return;
     btn.disabled = matchStarted;
-    btn.textContent = matchStarted ? "Maç başladı" : "Maçı Başlat";
+    btn.textContent = matchStarted ? t("matchStarted") : t("startMatch");
   }
 
   function startMatch() {
@@ -1411,32 +1703,33 @@
     }
 
     if (botThinking) {
-      statusText.textContent = "Bot düşünüyor…";
+      statusText.textContent = t("botThinking");
       thinkingText.hidden = false;
     } else if (gameOver) {
       thinkingText.hidden = true;
       if (endReason === "mat") {
-        statusText.textContent = (opp(turn) === "w" ? "Beyaz" : "Siyah") + " kazandı — şah mat!";
+        statusText.textContent = t("statusWinMat", { winner: sideName(opp(turn)) });
       } else if (endReason === "pat") {
-        statusText.textContent = "Pat — berabere";
+        statusText.textContent = t("statusStalemate");
       } else if (endReason === "elli_hamle") {
-        statusText.textContent = "Berabere — 50 hamle kuralı";
+        statusText.textContent = t("statusDraw50");
       } else if (endReason === "sure") {
-        const loser = whiteMs <= 0 ? "Beyaz" : "Siyah";
-        const winner = whiteMs <= 0 ? "Siyah" : "Beyaz";
-        statusText.textContent = winner + " kazandı — " + loser + " süresi bitti";
+        statusText.textContent = t("statusWonTimeout", {
+          winner: sideName(whiteMs <= 0 ? "b" : "w"),
+          loser: sideName(whiteMs <= 0 ? "w" : "b"),
+        });
       } else {
-        statusText.textContent = "Oyun bitti";
+        statusText.textContent = t("statusOver");
       }
-      if (endReason && endReport.textContent === "Oyun devam ediyor.") buildEndReport();
+      if (endReason && endReport.textContent === t("gameContinues")) buildEndReport();
     } else {
       thinkingText.hidden = true;
       if (!matchStarted) {
-        statusText.textContent = "Hazır — Maçı Başlat'a bas";
+        statusText.textContent = t("statusReady");
       } else {
-        const side = turn === "w" ? "Beyaz" : "Siyah";
-        const check = inCheck(turn) ? " — şah!" : "";
-        statusText.textContent = side + "ın sırası" + check;
+        statusText.textContent =
+          (turn === "w" ? t("statusWhiteToMove") : t("statusBlackToMove")) +
+          (inCheck(turn) ? t("statusCheckSuffix") : "");
       }
     }
 
@@ -1575,7 +1868,7 @@
     botThinking = true;
     botCancel = false;
     thinkingText.hidden = false;
-    statusText.textContent = "Bot düşünüyor…";
+    statusText.textContent = t("botThinking");
     render();
 
     const cfg = DIFFICULTY[difficulty];
@@ -1626,13 +1919,103 @@
     }, delay);
   }
 
+  /* ---------- Dil ve karşılama ---------- */
+  function applyLanguage() {
+    document.documentElement.lang = lang;
+    document.title = t("pageTitle");
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      el.setAttribute("placeholder", t(el.dataset.i18nPlaceholder));
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      el.setAttribute("aria-label", t(el.dataset.i18nAria));
+    });
+    const sel = $("langSelect");
+    if (sel) sel.value = lang;
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      const on = btn.dataset.lang === lang;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    updateGreeting();
+    applyBackground();
+    syncStartButton();
+  }
+
+  function updateGreeting() {
+    const has = !!playerName;
+    const text = has ? t("welcome", { name: playerName }) : "";
+    const iw = $("introWelcome");
+    if (iw) {
+      iw.textContent = text;
+      iw.hidden = !has;
+    }
+    const hg = $("headerGreeting");
+    if (hg) {
+      hg.textContent = text;
+      hg.hidden = !has;
+    }
+    const setup = $("introSetup");
+    if (setup) setup.hidden = has;
+  }
+
+  function setLanguage(next) {
+    if (next !== "tr" && next !== "en") return;
+    if (next === lang) {
+      applyLanguage();
+      return;
+    }
+    lang = next;
+    savePrefs();
+    applyLanguage();
+    if (moveRecords.length) {
+      rebuildPanelsFromRecords();
+    } else {
+      moveQuality.className = "quality";
+      moveQuality.textContent = t("lastMoveDash");
+      endReport.textContent = t("gameContinues");
+      refreshStaticAnalysis();
+    }
+    render();
+  }
+
   // Wire UI
   $("btnStart").addEventListener("click", () => {
     const intro = $("intro");
     if (!intro || intro.hidden) return;
+    const setup = $("introSetup");
+    if (setup && !setup.hidden) {
+      const input = $("playerNameInput");
+      const name = input.value.trim().replace(/\s+/g, " ").slice(0, 24);
+      if (!name) {
+        const hint = $("introNameHint");
+        hint.textContent = t("nameHint");
+        hint.hidden = false;
+        input.focus();
+        return;
+      }
+      playerName = name;
+      savePrefs();
+      applyLanguage();
+    }
     intro.hidden = true;
     document.body.classList.remove("intro-open");
     newGame();
+  });
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+  });
+  $("langSelect").addEventListener("change", () => setLanguage($("langSelect").value));
+  $("playerNameInput").addEventListener("input", () => {
+    $("introNameHint").hidden = true;
+  });
+  $("playerNameInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      $("btnStart").click();
+    }
   });
   $("btnStartMatch").addEventListener("click", startMatch);
   $("btnNew").addEventListener("click", newGame);
@@ -1689,17 +2072,17 @@
     const file = input.files && input.files[0];
     if (!file) return;
     if (file.type && !file.type.startsWith("image/")) {
-      $("bgPhotoName").textContent = "Görsel dosyası seçin";
+      $("bgPhotoName").textContent = t("imgChooseErr");
       input.value = "";
       return;
     }
-    $("bgPhotoName").textContent = "Yükleniyor…";
+    $("bgPhotoName").textContent = t("loading");
     try {
       bgImage = await compressImage(file);
       applyBackground();
       savePrefs();
     } catch (_) {
-      $("bgPhotoName").textContent = "Fotoğraf yüklenemedi";
+      $("bgPhotoName").textContent = t("imgLoadErr");
     }
     input.value = "";
   });
@@ -1711,4 +2094,5 @@
 
   loadPrefs();
   applyPrefsToUI();
+  applyLanguage();
 })();

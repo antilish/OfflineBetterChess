@@ -1,0 +1,4 @@
+Sürüm 1.5:
+* İlk açılışta dil seçimi (Türkçe / English) ve isim sorma
+* Girişte üstte "Hoş geldiniz, isim" yazısı
+* İngilizce arayüz desteği; dil Görünüm kartından değiştirilebilir

@@ -395,6 +395,87 @@ body.has-bg .intro {
   overflow-wrap: break-word;
 }
 
+.intro-welcome {
+  margin: 0 0 0.9rem;
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.intro-welcome[hidden] {
+  display: none;
+}
+
+.intro-setup {
+  max-width: 320px;
+  margin: 0 auto 1.4rem;
+  text-align: left;
+}
+
+.intro-setup[hidden] {
+  display: none;
+}
+
+.intro-label {
+  margin: 0 0 0.45rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.lang-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.lang-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--hover);
+}
+
+.intro-name-field {
+  margin-bottom: 0;
+}
+
+.intro-name-field input {
+  width: 100%;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.95rem;
+  min-height: 44px;
+}
+
+.intro-name-field input::placeholder {
+  color: var(--muted);
+}
+
+.intro-name-field input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.intro-hint {
+  margin: 0.4rem 0 0;
+  color: var(--danger);
+  font-size: 0.82rem;
+}
+
+.intro-hint[hidden] {
+  display: none;
+}
+
+.intro-credit {
+  margin: 0 0 1.6rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
 .intro-sub {
   margin: 0.5rem 0 0;
   color: var(--muted);
@@ -407,12 +488,6 @@ body.has-bg .intro {
   margin: 1.4rem auto;
   border: 0;
   background: var(--panel-border);
-}
-
-.intro-credit {
-  margin: 0 0 1.6rem;
-  color: var(--muted);
-  font-size: 0.86rem;
 }
 
 .intro-start {
@@ -446,6 +521,19 @@ body.has-bg .intro {
   margin: 0.2rem 0 0;
   color: var(--muted);
   font-size: 0.82rem;
+}
+
+.greeting {
+  margin: 0;
+  max-width: 100%;
+  color: var(--accent);
+  font-size: 0.92rem;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.greeting[hidden] {
+  display: none;
 }
 
 /* ---------- Yerleşim ---------- */
