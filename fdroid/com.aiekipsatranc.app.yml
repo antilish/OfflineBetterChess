@@ -2,14 +2,14 @@ Categories:
   - Board Game
 License: GPL-3.0-or-later
 AuthorName: Ali Deniz
-SourceCode: https://github.com/KULLANICI_ADI/satranc
-IssueTracker: https://github.com/KULLANICI_ADI/satranc/issues
-Changelog: https://github.com/KULLANICI_ADI/satranc/releases
+SourceCode: https://github.com/antilish/satranc
+IssueTracker: https://github.com/antilish/satranc/issues
+Changelog: https://github.com/antilish/satranc/releases
 
 AutoName: Satranç
 
 RepoType: git
-Repo: https://github.com/KULLANICI_ADI/satranc.git
+Repo: https://github.com/antilish/satranc.git
 
 Builds:
   - versionName: '1.2'
