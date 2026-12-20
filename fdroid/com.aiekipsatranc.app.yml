@@ -28,8 +28,16 @@ Builds:
     build:
       - ANDROID_HOME="$$SDK$$" bash build-fdroid.sh
     output: build/Satranc-unsigned.apk
+  - versionName: '1.6'
+    versionCode: 7
+    commit: ccba625cb11907d55285969c8a380e49f89e4171
+    subdir: android
+    prebuild: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+    build:
+      - ANDROID_HOME="$$SDK$$" bash build-fdroid.sh
+    output: build/Satranc-unsigned.apk
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: '1.5'
-CurrentVersionCode: 6
+CurrentVersion: '1.6'
+CurrentVersionCode: 7
