@@ -14,7 +14,7 @@ Repo: https://github.com/KULLANICI_ADI/satranc.git
 Builds:
   - versionName: '1.2'
     versionCode: 3
-    commit: COMMIT_HASH
+    commit: d064822e790ec62276476a67d4f9933df3bb8fb7
     subdir: android
     prebuild: sdkmanager "platforms;android-34" "build-tools;34.0.0"
     build:
