@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Satranç Android APK derleme betiği (Gradle yok; doğrudan Android SDK araçlarıyla).
+# OfflineBetterChess Android APK derleme betiği (Gradle yok; doğrudan Android SDK araçlarıyla).
 # Gerekli: JDK 17 + Android SDK (platforms;android-34, build-tools;34.0.0)
 # Kullanım: bash satranc/android/build.sh
 set -e
@@ -41,27 +41,27 @@ echo "[3/6] Java kodu derleniyor..."
 javac -encoding UTF-8 -source 8 -target 8 -Xlint:-options \
   -classpath "$ANDROID_JAR" \
   -d build/classes \
-  src/com/aiekipsatranc/app/MainActivity.java
+  src/com/alideniz/offlinebetterchess/MainActivity.java
 
 echo "[4/6] DEX üretiliyor..."
 "$BT/d8.bat" --lib "$ANDROID_JAR" --min-api 24 \
   --output build/dex \
-  build/classes/com/aiekipsatranc/app/*.class
+  build/classes/com/alideniz/offlinebetterchess/*.class
 
 echo "[5/6] DEX APK'ya ekleniyor..."
 jar --update --file build/base.apk -C build/dex classes.dex
 "$BT/zipalign.exe" -f 4 build/base.apk build/aligned.apk
 
 echo "[6/6] İmzalanıyor..."
-KS="satranc.keystore"
+KS="offlinebetterchess.keystore"
 if [ ! -f "$KS" ]; then
   keytool -genkeypair -keystore "$KS" -alias satranc -keyalg RSA -keysize 2048 -validity 10000 \
     -storepass satranc123 -keypass satranc123 \
-    -dname "CN=Satranc, OU=AI Ekip, O=Satranc, L=, S=, C=TR"
+    -dname "CN=OfflineBetterChess, OU=AI Ekip, O=OfflineBetterChess, L=, S=, C=TR"
 fi
 "$BT/apksigner.bat" sign --ks "$KS" --ks-key-alias satranc \
   --ks-pass pass:satranc123 --key-pass pass:satranc123 \
-  --out "$HERE/../Satranc.apk" build/aligned.apk
+  --out "$HERE/../OfflineBetterChess.apk" build/aligned.apk
 
-"$BT/apksigner.bat" verify --verbose "$HERE/../Satranc.apk" | head -6
-echo "HAZIR: $(cd .. && pwd)/Satranc.apk ($(stat -c %s ../Satranc.apk) bayt)"
+"$BT/apksigner.bat" verify --verbose "$HERE/../OfflineBetterChess.apk" | head -6
+echo "HAZIR: $(cd .. && pwd)/OfflineBetterChess.apk ($(stat -c %s ../OfflineBetterChess.apk) bayt)"

@@ -1,4 +1,4 @@
-package com.aiekipsatranc.app;
+package com.alideniz.offlinebetterchess;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -73,7 +73,7 @@ public class MainActivity extends Activity {
         String html = readAsset("index.html");
         setContentView(web);
         // Sahte https adresi: localStorage ve ses izinlerinin sorunsuz çalışmasını sağlar.
-        web.loadDataWithBaseURL("https://satranc.local/", html, "text/html", "utf-8", null);
+        web.loadDataWithBaseURL("https://offlinebetterchess.local/", html, "text/html", "utf-8", null);
     }
 
     @Override

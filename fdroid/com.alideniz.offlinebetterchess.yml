@@ -1,0 +1,27 @@
+Categories:
+  - Board Game
+License: GPL-3.0-or-later
+AuthorName: Ali Deniz
+SourceCode: https://github.com/antilish/OfflineBetterChess
+IssueTracker: https://github.com/antilish/OfflineBetterChess/issues
+Changelog: https://github.com/antilish/OfflineBetterChess/releases
+
+AutoName: OfflineBetterChess
+
+RepoType: git
+Repo: https://github.com/antilish/OfflineBetterChess.git
+
+Builds:
+  - versionName: '1.7'
+    versionCode: 8
+    commit: PLACEHOLDER
+    subdir: android
+    prebuild: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+    build:
+      - ANDROID_HOME="$$SDK$$" bash build-fdroid.sh
+    output: build/OfflineBetterChess-unsigned.apk
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '1.7'
+CurrentVersionCode: 8

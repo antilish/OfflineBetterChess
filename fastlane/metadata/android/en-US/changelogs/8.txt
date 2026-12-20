@@ -1,0 +1,4 @@
+* Uygulama adı her yerde OfflineBetterChess.
+* Yeni paket adı: com.alideniz.offlinebetterchess.
+* APK adı OfflineBetterChess.apk.
+* Oyun, kurallar ve arayüz aynı.

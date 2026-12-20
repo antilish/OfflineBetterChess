@@ -21,9 +21,9 @@ Gerekli dosyalar: `index.html`, `style.css`, `app.js`.
 
 ## Android uygulaması (APK)
 
-`Satranc.apk` dosyası, aynı oyunu içeren kurulabilir bir Android uygulamasıdır (Android 7.0 ve üzeri, internet izni istemez).
+`OfflineBetterChess.apk` dosyası, aynı oyunu içeren kurulabilir bir Android uygulamasıdır (Android 7.0 ve üzeri, internet izni istemez).
 
-1. `satranc/Satranc.apk` dosyasını telefona kopyalayın (USB, Bluetooth, e-posta vb.).
+1. `OfflineBetterChess.apk` dosyasını telefona kopyalayın (USB, Bluetooth, e-posta vb.).
 2. Telefondaki dosya yöneticisinden dosyaya dokunun.
 3. "Bilinmeyen kaynaklardan kuruluma izin ver" sorusuna izin verin ve kurun.
 4. Ana ekranda **OfflineBetterChess** simgesi (at) çıkar; dokunup oynayın. Tamamen çevrimdışıdır.
@@ -53,7 +53,7 @@ F-Droid'e başvuru için kaynak kodun herkese açık bir Git deposunda olması g
 
 - `LICENSE`: GPL-3.0 lisans metni
 - `fastlane/metadata/android/en-US/`: kısa ve uzun açıklama, 512 px ikon, telefon ekran görüntüleri, sürüm notları (`changelogs/7.txt`)
-- `fdroid/com.aiekipsatranc.app.yml`: fdroiddata deposuna eklenecek derleme tarifi
+- `fdroid/com.alideniz.offlinebetterchess.yml`: fdroiddata deposuna eklenecek derleme tarifi
 - `android/build-fdroid.sh`: F-Droid derleme sunucusunun kullandığı Linux betiği (imzasız APK üretir)
 - `android/make-single.pl`: `tek-dosya.html` dosyasını kaynaktan üreten Perl betiği (F-Droid tarafında Node gerekmez)
 
@@ -61,13 +61,16 @@ Linux'ta derleme (imzasız APK):
 
 ```bash
 ANDROID_HOME=/yol/android-sdk bash android/build-fdroid.sh
-# çıktı: android/build/Satranc-unsigned.apk
+# çıktı: android/build/OfflineBetterChess-unsigned.apk
 ```
 
 Gerekli: JDK 17+, Android SDK (`platforms;android-34`, `build-tools;34.0.0`), perl.
 
 F-Droid sürümü F-Droid'in kendi imzasıyla imzalanır. Bu yüzden telefonda kurulu
-`Satranc.apk` dosyasının üstüne kurulamaz; önce eski sürüm kaldırılmalıdır.
+APK dosyasının üstüne kurulamaz; önce eski sürüm kaldırılmalıdır.
+
+Depo: <https://github.com/antilish/OfflineBetterChess>
+Paket adı: `com.alideniz.offlinebetterchess`
 
 ## Zorluklar
 
@@ -80,6 +83,7 @@ F-Droid sürümü F-Droid'in kendi imzasıyla imzalanır. Bu yüzden telefonda k
 
 ## Bu güncellemede eklenenler (özet)
 
+- Uygulama adı her yerde **OfflineBetterChess**: paket adı `com.alideniz.offlinebetterchess`, APK adı `OfflineBetterChess.apk`, depo adı `OfflineBetterChess`
 - Tahta boyutu ayarı: Görünüm kartındaki kaydırıcı ile tahta küçültülüp büyütülebilir; taşlar ve koordinatlar tahtayla birlikte ölçeklenir, seçim hatırlanır
 - İlk açılışta dil seçimi (Türkçe / English) ve isim sorma
 - Girişte üstte “Hoş geldiniz, isim” yazısı

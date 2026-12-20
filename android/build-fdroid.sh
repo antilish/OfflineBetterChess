@@ -2,7 +2,7 @@
 # F-Droid / Linux için imzasız APK derleme betiği (Gradle yok; doğrudan Android SDK araçlarıyla).
 # Gerekli: JDK 17+ ve Android SDK (platforms;android-34, build-tools;34.0.0), perl.
 # Kullanım: ANDROID_HOME=/yol/android-sdk bash build-fdroid.sh
-# Çıktı: build/Satranc-unsigned.apk (imzayı F-Droid kendi anahtarıyla atar)
+# Çıktı: build/OfflineBetterChess-unsigned.apk (imzayı F-Droid kendi anahtarıyla atar)
 set -e
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -58,12 +58,12 @@ echo "[3/5] Java kodu derleniyor..."
 javac -encoding UTF-8 -source 8 -target 8 -Xlint:-options \
   -classpath "$ANDROID_JAR" \
   -d build/classes \
-  src/com/aiekipsatranc/app/MainActivity.java
+  src/com/alideniz/offlinebetterchess/MainActivity.java
 
 echo "[4/5] DEX üretiliyor..."
 "$BT/d8" --lib "$ANDROID_JAR" --min-api 24 \
   --output build/dex \
-  build/classes/com/aiekipsatranc/app/*.class
+  build/classes/com/alideniz/offlinebetterchess/*.class
 
 if [ -n "$JAVA_HOME" ] && [ -x "$JAVA_HOME/bin/jar" ]; then
   JAR="$JAVA_HOME/bin/jar"
@@ -73,6 +73,6 @@ fi
 "$JAR" --update --file build/base.apk -C build/dex classes.dex
 
 echo "[5/5] Hizalanıyor..."
-"$BT/zipalign" -f 4 build/base.apk build/Satranc-unsigned.apk
+"$BT/zipalign" -f 4 build/base.apk build/OfflineBetterChess-unsigned.apk
 
-echo "HAZIR (imzasız): $HERE/build/Satranc-unsigned.apk ($(stat -c %s build/Satranc-unsigned.apk) bayt)"
+echo "HAZIR (imzasız): $HERE/build/OfflineBetterChess-unsigned.apk ($(stat -c %s build/OfflineBetterChess-unsigned.apk) bayt)"

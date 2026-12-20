@@ -1,11 +1,11 @@
 # Derleme çıktıları
-Satranc.apk
-Satranc.apk.idsig
+OfflineBetterChess.apk
+OfflineBetterChess.apk.idsig
 tek-dosya.html
 android/assets/
 android/build/
 android/res.zip
 
 # İmza anahtarı ve yerel artıklar
-android/satranc.keystore
+android/offlinebetterchess.keystore
 .ai-ekip/
