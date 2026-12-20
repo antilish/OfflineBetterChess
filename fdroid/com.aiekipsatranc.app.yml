@@ -14,7 +14,7 @@ Repo: https://github.com/antilish/satranc.git
 Builds:
   - versionName: '1.4'
     versionCode: 5
-    commit: COMMIT_HASH
+    commit: 61a56c10d84e79768574f8821db0fe25769d5fa2
     subdir: android
     prebuild: sdkmanager "platforms;android-34" "build-tools;34.0.0"
     build:
