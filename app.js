@@ -1,0 +1,1688 @@
+(() => {
+  "use strict";
+
+  const FILES = "abcdefgh";
+  const PIECE_SETS = {
+    classic: {
+      wK: "♔", wQ: "♕", wR: "♖", wB: "♗", wN: "♘", wP: "♙",
+      bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟",
+    },
+    solid: {
+      wK: "♚", wQ: "♛", wR: "♜", wB: "♝", wN: "♞", wP: "♟",
+      bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟",
+    },
+    outline: {
+      wK: "♔", wQ: "♕", wR: "♖", wB: "♗", wN: "♘", wP: "♙",
+      bK: "♔", bQ: "♕", bR: "♖", bB: "♗", bN: "♘", bP: "♙",
+    },
+    modern: {
+      wK: "K", wQ: "Q", wR: "R", wB: "B", wN: "N", wP: "P",
+      bK: "K", bQ: "Q", bR: "R", bB: "B", bN: "N", bP: "P",
+    },
+    minimal: {
+      wK: "♚", wQ: "♛", wR: "♜", wB: "♝", wN: "♞", wP: "♟",
+      bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟",
+    },
+    tile: {
+      wK: "♔", wQ: "♕", wR: "♖", wB: "♗", wN: "♘", wP: "♙",
+      bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟",
+    },
+    letter: {
+      wK: "K", wQ: "Q", wR: "R", wB: "B", wN: "N", wP: "P",
+      bK: "K", bQ: "Q", bR: "R", bB: "B", bN: "N", bP: "P",
+    },
+    relief: {
+      wK: "♚", wQ: "♛", wR: "♜", wB: "♝", wN: "♞", wP: "♟",
+      bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟",
+    },
+  };
+  const VALUES = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 20000 };
+  const PROMO_ORDER = ["Q", "R", "B", "N"];
+  const PREFS_KEY = "satranc-prefs-v1";
+
+  const PST = {
+    P: [0,0,0,0,0,0,0,0,50,50,50,50,50,50,50,50,10,10,20,30,30,20,10,10,5,5,10,25,25,10,5,5,0,0,0,20,20,0,0,0,5,-5,-10,0,0,-10,-5,5,5,10,10,-20,-20,10,10,5,0,0,0,0,0,0,0,0],
+    N: [-50,-40,-30,-30,-30,-30,-40,-50,-40,-20,0,0,0,0,-20,-40,-30,0,10,15,15,10,0,-30,-30,5,15,20,20,15,5,-30,-30,0,15,20,20,15,0,-30,-30,5,10,15,15,10,5,-30,-40,-20,0,5,5,0,-20,-40,-50,-40,-30,-30,-30,-30,-40,-50],
+    B: [-20,-10,-10,-10,-10,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,10,10,5,0,-10,-10,5,5,10,10,5,5,-10,-10,0,10,10,10,10,0,-10,-10,10,10,10,10,10,10,-10,-10,5,0,0,0,0,5,-10,-20,-10,-10,-10,-10,-10,-10,-20],
+    R: [0,0,0,0,0,0,0,0,5,10,10,10,10,10,10,5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,0,0,0,5,5,0,0,0],
+    Q: [-20,-10,-10,-5,-5,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,5,5,5,0,-10,-5,0,5,5,5,5,0,-5,0,0,5,5,5,5,0,-5,-10,5,5,5,5,5,0,-10,-10,0,5,0,0,0,0,-10,-20,-10,-10,-5,-5,-10,-10,-20],
+    K: [-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-20,-30,-30,-40,-40,-30,-30,-20,-10,-20,-20,-20,-20,-20,-20,-10,20,20,0,0,0,0,20,20,20,30,10,0,0,10,30,20],
+  };
+
+  const DIFFICULTY = {
+    easy: { depth: 1, thinkMs: [450, 950], noise: 90, label: "Kolay" },
+    medium: { depth: 2, thinkMs: [750, 1500], noise: 30, label: "Orta" },
+    hard: { depth: 3, thinkMs: [1100, 2100], noise: 0, label: "Zor" },
+    hardcore: {
+      depth: 5,
+      minDepth: 4,
+      thinkMs: [3000, 7000],
+      maxThinkMs: 10000,
+      noise: 0,
+      label: "Hardcore",
+      iterative: true,
+      quiescence: true,
+    },
+  };
+
+  const TIME_CONTROLS = {
+    unlimited: { base: null, inc: 0, label: "Sınırsız" },
+    "3+0": { base: 3 * 60 * 1000, inc: 0, label: "3+0" },
+    "5+0": { base: 5 * 60 * 1000, inc: 0, label: "5+0" },
+    "10+0": { base: 10 * 60 * 1000, inc: 0, label: "10+0" },
+    "3+2": { base: 3 * 60 * 1000, inc: 2 * 1000, label: "3+2" },
+    "15+10": { base: 15 * 60 * 1000, inc: 10 * 1000, label: "15+10" },
+    "20+0": { base: 20 * 60 * 1000, inc: 0, label: "20+0" },
+  };
+
+  let board = [];
+  let turn = "w";
+  let castling = { wK: true, wQ: true, bK: true, bQ: true };
+  let ep = null;
+  let halfmove = 0;
+  let fullmove = 1;
+  let undoStack = [];
+  let moveRecords = [];
+  let selected = null;
+  let legalForSelected = [];
+  let lastMove = null;
+  let gameOver = false;
+  let endReason = "";
+  let playerColor = "w";
+  let difficulty = "medium";
+  let botThinking = false;
+  let pendingPromotion = null;
+  let dragFrom = null;
+  let botTimer = null;
+  let botCancel = false;
+
+  let timeControlKey = "5+0";
+  let clockEnabled = true;
+  let whiteMs = 0;
+  let blackMs = 0;
+  let clockInc = 0;
+  let clockRunning = false;
+  let clockSide = null;
+  let clockLastTick = 0;
+  let clockRaf = null;
+
+  let pieceStyle = "classic";
+  let boardTheme = "amber";
+  const UI_THEMES = ["gece", "gunduz", "okyanus", "orman", "gul", "kum", "lavanta", "buz", "komur"];
+  const BOARD_THEMES = ["amber", "wood", "forest", "slate", "mint", "ocean", "rose", "sand", "midnight", "marble", "walnut"];
+  let uiTheme = "gece";
+  let bgImage = "";
+  let showCoords = true;
+  let soundEnabled = true;
+  let boardFlippedManual = false;
+  let audioCtx = null;
+
+  const $ = (id) => document.getElementById(id);
+  const boardEl = $("board");
+  const statusText = $("statusText");
+  const thinkingText = $("thinkingText");
+  const moveListEl = $("moveList");
+  const evalText = $("evalText");
+  const bestMoveText = $("bestMoveText");
+  const moveQuality = $("moveQuality");
+  const analysisLog = $("analysisLog");
+  const endReport = $("endReport");
+  const capturedByWhite = $("capturedByWhite");
+  const capturedByBlack = $("capturedByBlack");
+  const promotionModal = $("promotionModal");
+  const promoChoices = $("promoChoices");
+  const timeWhiteEl = $("timeWhite");
+  const timeBlackEl = $("timeBlack");
+  const clockWhiteEl = $("clockWhite");
+  const clockBlackEl = $("clockBlack");
+
+  function pieceChar(color, type) {
+    const set = PIECE_SETS[pieceStyle] || PIECE_SETS.classic;
+    return set[color + type] || "?";
+  }
+
+  function cloneBoard(b) {
+    return b.map((row) => row.map((p) => (p ? { t: p.t, c: p.c } : null)));
+  }
+
+  function inBounds(r, c) {
+    return r >= 0 && r < 8 && c >= 0 && c < 8;
+  }
+
+  function opp(color) {
+    return color === "w" ? "b" : "w";
+  }
+
+  function sqName(r, c) {
+    return FILES[c] + (8 - r);
+  }
+
+  function startPosition() {
+    const b = Array.from({ length: 8 }, () => Array(8).fill(null));
+    const back = ["R", "N", "B", "Q", "K", "B", "N", "R"];
+    for (let c = 0; c < 8; c++) {
+      b[0][c] = { t: back[c], c: "b" };
+      b[1][c] = { t: "P", c: "b" };
+      b[6][c] = { t: "P", c: "w" };
+      b[7][c] = { t: back[c], c: "w" };
+    }
+    return b;
+  }
+
+  function findKing(color, b = board) {
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const p = b[r][c];
+        if (p && p.t === "K" && p.c === color) return { r, c };
+      }
+    }
+    return null;
+  }
+
+  function isAttacked(r, c, byColor, b = board) {
+    const pr = byColor === "w" ? 1 : -1;
+    for (const dc of [-1, 1]) {
+      const rr = r + pr;
+      const cc = c + dc;
+      if (inBounds(rr, cc)) {
+        const p = b[rr][cc];
+        if (p && p.c === byColor && p.t === "P") return true;
+      }
+    }
+    for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
+      const rr = r + dr;
+      const cc = c + dc;
+      if (inBounds(rr, cc)) {
+        const p = b[rr][cc];
+        if (p && p.c === byColor && p.t === "N") return true;
+      }
+    }
+    for (let dr = -1; dr <= 1; dr++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        if (!dr && !dc) continue;
+        const rr = r + dr;
+        const cc = c + dc;
+        if (inBounds(rr, cc)) {
+          const p = b[rr][cc];
+          if (p && p.c === byColor && p.t === "K") return true;
+        }
+      }
+    }
+    const rays = [
+      { dirs: [[-1,0],[1,0],[0,-1],[0,1]], types: ["R", "Q"] },
+      { dirs: [[-1,-1],[-1,1],[1,-1],[1,1]], types: ["B", "Q"] },
+    ];
+    for (const { dirs, types } of rays) {
+      for (const [dr, dc] of dirs) {
+        let rr = r + dr;
+        let cc = c + dc;
+        while (inBounds(rr, cc)) {
+          const p = b[rr][cc];
+          if (p) {
+            if (p.c === byColor && types.includes(p.t)) return true;
+            break;
+          }
+          rr += dr;
+          cc += dc;
+        }
+      }
+    }
+    return false;
+  }
+
+  function inCheck(color, b = board) {
+    const k = findKing(color, b);
+    if (!k) return true;
+    return isAttacked(k.r, k.c, opp(color), b);
+  }
+
+  function pushSlide(moves, r, c, color, b, dirs) {
+    for (const [dr, dc] of dirs) {
+      let rr = r + dr;
+      let cc = c + dc;
+      while (inBounds(rr, cc)) {
+        const t = b[rr][cc];
+        if (!t) moves.push({ from: { r, c }, to: { r: rr, c: cc } });
+        else {
+          if (t.c !== color) moves.push({ from: { r, c }, to: { r: rr, c: cc }, capture: true });
+          break;
+        }
+        rr += dr;
+        cc += dc;
+      }
+    }
+  }
+
+  function pseudoMoves(r, c, b, cast, epSq) {
+    const p = b[r][c];
+    if (!p) return [];
+    const color = p.c;
+    const moves = [];
+    const add = (tr, tc) => {
+      if (!inBounds(tr, tc)) return;
+      const t = b[tr][tc];
+      if (t && t.c === color) return;
+      moves.push({ from: { r, c }, to: { r: tr, c: tc }, capture: !!t });
+    };
+
+    if (p.t === "P") {
+      const dir = color === "w" ? -1 : 1;
+      const start = color === "w" ? 6 : 1;
+      const promoRow = color === "w" ? 0 : 7;
+      if (inBounds(r + dir, c) && !b[r + dir][c]) {
+        if (r + dir === promoRow) {
+          for (const promo of PROMO_ORDER) {
+            moves.push({ from: { r, c }, to: { r: r + dir, c }, promo });
+          }
+        } else {
+          moves.push({ from: { r, c }, to: { r: r + dir, c } });
+          if (r === start && !b[r + 2 * dir][c]) {
+            moves.push({ from: { r, c }, to: { r: r + 2 * dir, c }, doublePawn: true });
+          }
+        }
+      }
+      for (const dc of [-1, 1]) {
+        const tr = r + dir;
+        const tc = c + dc;
+        if (!inBounds(tr, tc)) continue;
+        const t = b[tr][tc];
+        if (t && t.c !== color) {
+          if (tr === promoRow) {
+            for (const promo of PROMO_ORDER) {
+              moves.push({ from: { r, c }, to: { r: tr, c: tc }, capture: true, promo });
+            }
+          } else {
+            moves.push({ from: { r, c }, to: { r: tr, c: tc }, capture: true });
+          }
+        }
+        if (epSq && epSq.r === tr && epSq.c === tc) {
+          moves.push({ from: { r, c }, to: { r: tr, c: tc }, capture: true, enPassant: true });
+        }
+      }
+    } else if (p.t === "N") {
+      for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
+        add(r + dr, c + dc);
+      }
+    } else if (p.t === "B") {
+      pushSlide(moves, r, c, color, b, [[-1,-1],[-1,1],[1,-1],[1,1]]);
+    } else if (p.t === "R") {
+      pushSlide(moves, r, c, color, b, [[-1,0],[1,0],[0,-1],[0,1]]);
+    } else if (p.t === "Q") {
+      pushSlide(moves, r, c, color, b, [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]]);
+    } else if (p.t === "K") {
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          if (dr || dc) add(r + dr, c + dc);
+        }
+      }
+      if (!inCheck(color, b)) {
+        const row = color === "w" ? 7 : 0;
+        if (r === row && c === 4) {
+          const ks = color === "w" ? cast.wK : cast.bK;
+          const qs = color === "w" ? cast.wQ : cast.bQ;
+          if (
+            ks && !b[row][5] && !b[row][6] &&
+            b[row][7]?.t === "R" && b[row][7]?.c === color &&
+            !isAttacked(row, 5, opp(color), b) && !isAttacked(row, 6, opp(color), b)
+          ) {
+            moves.push({ from: { r, c }, to: { r: row, c: 6 }, castle: "K" });
+          }
+          if (
+            qs && !b[row][1] && !b[row][2] && !b[row][3] &&
+            b[row][0]?.t === "R" && b[row][0]?.c === color &&
+            !isAttacked(row, 3, opp(color), b) && !isAttacked(row, 2, opp(color), b)
+          ) {
+            moves.push({ from: { r, c }, to: { r: row, c: 2 }, castle: "Q" });
+          }
+        }
+      }
+    }
+    return moves;
+  }
+
+  function applyMoveOn(b, cast, epSq, move, color) {
+    const nb = cloneBoard(b);
+    const nc = { wK: cast.wK, wQ: cast.wQ, bK: cast.bK, bQ: cast.bQ };
+    let nep = null;
+    const piece = nb[move.from.r][move.from.c];
+    let captured = null;
+
+    if (move.enPassant) {
+      const capR = color === "w" ? move.to.r + 1 : move.to.r - 1;
+      captured = nb[capR][move.to.c];
+      nb[capR][move.to.c] = null;
+    } else if (nb[move.to.r][move.to.c]) {
+      captured = nb[move.to.r][move.to.c];
+    }
+
+    nb[move.to.r][move.to.c] = piece;
+    nb[move.from.r][move.from.c] = null;
+    if (move.promo) piece.t = move.promo;
+
+    if (move.castle === "K") {
+      nb[move.from.r][5] = nb[move.from.r][7];
+      nb[move.from.r][7] = null;
+    } else if (move.castle === "Q") {
+      nb[move.from.r][3] = nb[move.from.r][0];
+      nb[move.from.r][0] = null;
+    }
+
+    if (piece.t === "K") {
+      if (color === "w") { nc.wK = false; nc.wQ = false; }
+      else { nc.bK = false; nc.bQ = false; }
+    }
+    if (piece.t === "R") {
+      if (color === "w") {
+        if (move.from.r === 7 && move.from.c === 0) nc.wQ = false;
+        if (move.from.r === 7 && move.from.c === 7) nc.wK = false;
+      } else {
+        if (move.from.r === 0 && move.from.c === 0) nc.bQ = false;
+        if (move.from.r === 0 && move.from.c === 7) nc.bK = false;
+      }
+    }
+    if (captured && captured.t === "R") {
+      if (captured.c === "w") {
+        if (move.to.r === 7 && move.to.c === 0) nc.wQ = false;
+        if (move.to.r === 7 && move.to.c === 7) nc.wK = false;
+      } else {
+        if (move.to.r === 0 && move.to.c === 0) nc.bQ = false;
+        if (move.to.r === 0 && move.to.c === 7) nc.bK = false;
+      }
+    }
+
+    if (move.doublePawn) nep = { r: (move.from.r + move.to.r) / 2, c: move.from.c };
+    return { board: nb, castling: nc, ep: nep, captured };
+  }
+
+  function isLegalMove(move, color, b = board, cast = castling, epSq = ep) {
+    const res = applyMoveOn(b, cast, epSq, move, color);
+    return !inCheck(color, res.board);
+  }
+
+  function allLegalMoves(color, b = board, cast = castling, epSq = ep) {
+    const out = [];
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const p = b[r][c];
+        if (!p || p.c !== color) continue;
+        for (const m of pseudoMoves(r, c, b, cast, epSq)) {
+          if (isLegalMove(m, color, b, cast, epSq)) out.push(m);
+        }
+      }
+    }
+    return out;
+  }
+
+  function moveKey(m) {
+    return m.from.r + "," + m.from.c + "-" + m.to.r + "," + m.to.c + "-" + (m.promo || "") + "-" + (m.castle || "") + (m.enPassant ? "ep" : "");
+  }
+
+  function sameMove(a, b) {
+    return a && b && moveKey(a) === moveKey(b);
+  }
+
+  function algebraic(move, bBefore, color, castBefore, epBefore) {
+    if (move.castle === "K") return "O-O";
+    if (move.castle === "Q") return "O-O-O";
+    const piece = bBefore[move.from.r][move.from.c];
+    let s = piece.t === "P" ? "" : piece.t;
+    if (piece.t === "P" && (move.capture || move.enPassant)) s += FILES[move.from.c];
+    if (piece.t !== "P" && piece.t !== "K") {
+      const others = [];
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (r === move.from.r && c === move.from.c) continue;
+          const p = bBefore[r][c];
+          if (!p || p.c !== color || p.t !== piece.t) continue;
+          const cand = { from: { r, c }, to: { r: move.to.r, c: move.to.c }, promo: move.promo };
+          const legalCand = pseudoMoves(r, c, bBefore, castBefore, epBefore).some((pm) =>
+            pm.to.r === move.to.r && pm.to.c === move.to.c && (pm.promo || "") === (move.promo || "")
+          );
+          if (legalCand && isLegalMove(cand, color, bBefore, castBefore, epBefore)) others.push({ r, c });
+        }
+      }
+      if (others.length) {
+        const sameFile = others.some((o) => o.c === move.from.c);
+        const sameRank = others.some((o) => o.r === move.from.r);
+        if (!sameFile) s += FILES[move.from.c];
+        else if (!sameRank) s += String(8 - move.from.r);
+        else s += sqName(move.from.r, move.from.c);
+      }
+    }
+    if (move.capture || move.enPassant) s += "x";
+    s += sqName(move.to.r, move.to.c);
+    if (move.promo) s += "=" + move.promo;
+    return s;
+  }
+
+  function evaluate(b) {
+    let score = 0;
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const p = b[r][c];
+        if (!p) continue;
+        const idx = p.c === "w" ? r * 8 + c : (7 - r) * 8 + c;
+        const pst = PST[p.t] ? PST[p.t][idx] : 0;
+        const val = VALUES[p.t] + pst;
+        score += p.c === "w" ? val : -val;
+      }
+    }
+    return score;
+  }
+
+  function orderMoves(moves, b) {
+    return moves.slice().sort((a, bb) => {
+      const capA = b[a.to.r][a.to.c] ? VALUES[b[a.to.r][a.to.c].t] : a.enPassant ? 100 : 0;
+      const capB = b[bb.to.r][bb.to.c] ? VALUES[b[bb.to.r][bb.to.c].t] : bb.enPassant ? 100 : 0;
+      return (capB + (bb.promo ? 800 : 0)) - (capA + (a.promo ? 800 : 0));
+    });
+  }
+
+  function quiescence(b, cast, epSq, alpha, beta, maximizing, colorToMove, qDepth, deadline, abortFlag) {
+    if (abortFlag && abortFlag.aborted) return { score: evaluate(b), move: null, aborted: true };
+    if (deadline && Date.now() >= deadline) return { score: evaluate(b), move: null, aborted: true };
+
+    const standPat = evaluate(b);
+    if (qDepth <= 0) return { score: standPat, move: null };
+
+    if (maximizing) {
+      if (standPat >= beta) return { score: beta, move: null };
+      if (standPat > alpha) alpha = standPat;
+    } else {
+      if (standPat <= alpha) return { score: alpha, move: null };
+      if (standPat < beta) beta = standPat;
+    }
+
+    let moves = allLegalMoves(colorToMove, b, cast, epSq).filter(
+      (m) => m.capture || m.enPassant || m.promo || inCheck(colorToMove, b)
+    );
+    if (!moves.length) return { score: standPat, move: null };
+    moves = orderMoves(moves, b);
+
+    let bestMove = null;
+    if (maximizing) {
+      let best = standPat;
+      for (const m of moves) {
+        const res = applyMoveOn(b, cast, epSq, m, colorToMove);
+        const { score, aborted } = quiescence(
+          res.board, res.castling, res.ep, alpha, beta, false, opp(colorToMove), qDepth - 1, deadline, abortFlag
+        );
+        if (aborted) return { score: best, move: bestMove, aborted: true };
+        if (score > best) { best = score; bestMove = m; }
+        alpha = Math.max(alpha, best);
+        if (beta <= alpha) break;
+      }
+      return { score: best, move: bestMove };
+    }
+
+    let best = standPat;
+    for (const m of moves) {
+      const res = applyMoveOn(b, cast, epSq, m, colorToMove);
+      const { score, aborted } = quiescence(
+        res.board, res.castling, res.ep, alpha, beta, true, opp(colorToMove), qDepth - 1, deadline, abortFlag
+      );
+      if (aborted) return { score: best, move: bestMove, aborted: true };
+      if (score < best) { best = score; bestMove = m; }
+      beta = Math.min(beta, best);
+      if (beta <= alpha) break;
+    }
+    return { score: best, move: bestMove };
+  }
+
+  function minimax(b, cast, epSq, depth, alpha, beta, maximizing, colorToMove, opts) {
+    const deadline = opts && opts.deadline;
+    const abortFlag = opts && opts.abortFlag;
+    const useQ = opts && opts.quiescence;
+
+    if (abortFlag && abortFlag.aborted) return { score: evaluate(b), move: null, aborted: true };
+    if (deadline && Date.now() >= deadline) return { score: evaluate(b), move: null, aborted: true };
+
+    if (depth === 0) {
+      if (useQ) {
+        return quiescence(b, cast, epSq, alpha, beta, maximizing, colorToMove, 4, deadline, abortFlag);
+      }
+      return { score: evaluate(b), move: null };
+    }
+
+    const moves = orderMoves(allLegalMoves(colorToMove, b, cast, epSq), b);
+    if (!moves.length) {
+      if (inCheck(colorToMove, b)) {
+        return { score: maximizing ? -190000 - depth : 190000 + depth, move: null };
+      }
+      return { score: 0, move: null };
+    }
+
+    let bestMove = moves[0];
+    if (maximizing) {
+      let best = -Infinity;
+      for (const m of moves) {
+        const res = applyMoveOn(b, cast, epSq, m, colorToMove);
+        const result = minimax(res.board, res.castling, res.ep, depth - 1, alpha, beta, false, opp(colorToMove), opts);
+        if (result.aborted) return { score: best === -Infinity ? evaluate(b) : best, move: bestMove, aborted: true };
+        if (result.score > best) { best = result.score; bestMove = m; }
+        alpha = Math.max(alpha, best);
+        if (beta <= alpha) break;
+      }
+      return { score: best, move: bestMove };
+    }
+
+    let best = Infinity;
+    for (const m of moves) {
+      const res = applyMoveOn(b, cast, epSq, m, colorToMove);
+      const result = minimax(res.board, res.castling, res.ep, depth - 1, alpha, beta, true, opp(colorToMove), opts);
+      if (result.aborted) return { score: best === Infinity ? evaluate(b) : best, move: bestMove, aborted: true };
+      if (result.score < best) { best = result.score; bestMove = m; }
+      beta = Math.min(beta, best);
+      if (beta <= alpha) break;
+    }
+    return { score: best, move: bestMove };
+  }
+
+  function searchBest(color, depth, opts) {
+    return minimax(board, castling, ep, depth, -Infinity, Infinity, color === "w", color, opts || {});
+  }
+
+  function yieldToUI() {
+    return new Promise((resolve) => setTimeout(resolve, 0));
+  }
+
+  async function searchHardcore(color, cfg) {
+    const abortFlag = { aborted: false };
+    const maxMs = cfg.maxThinkMs || 10000;
+    const targetMs = cfg.thinkMs[0] + Math.random() * (cfg.thinkMs[1] - cfg.thinkMs[0]);
+    const thinkBudget = Math.min(maxMs, Math.max(2500, targetMs));
+    const deadline = Date.now() + thinkBudget;
+    const maxDepth = cfg.depth || 5;
+    const minDepth = cfg.minDepth || 4;
+
+    let bestMove = null;
+    let bestScore = color === "w" ? -Infinity : Infinity;
+
+    for (let depth = 1; depth <= maxDepth; depth++) {
+      if (botCancel) break;
+      if (depth > 1 && Date.now() >= deadline && depth > minDepth) break;
+
+      await yieldToUI();
+      if (botCancel) break;
+
+      const opts = {
+        deadline: depth >= minDepth ? deadline : Date.now() + maxMs,
+        abortFlag,
+        quiescence: !!cfg.quiescence,
+      };
+
+      const result = searchBest(color, depth, opts);
+      if (result.move && !result.aborted) {
+        bestMove = result.move;
+        bestScore = result.score;
+      } else if (result.move && !bestMove) {
+        bestMove = result.move;
+        bestScore = result.score;
+      }
+
+      if (Date.now() >= deadline && depth >= minDepth) break;
+      // Soft stop: if past target and we have at least minDepth, stop
+      if (depth >= minDepth && Date.now() >= deadline) break;
+    }
+
+    // Ensure UI breathed at least briefly
+    const elapsed = thinkBudget - Math.max(0, deadline - Date.now());
+    if (elapsed < 800) await new Promise((r) => setTimeout(r, 800 - elapsed));
+
+    return bestMove;
+  }
+
+  function chooseBotMoveSync() {
+    const cfg = DIFFICULTY[difficulty];
+    const color = turn;
+    const { move } = searchBest(color, cfg.depth);
+    if (!move) return null;
+    if (cfg.noise <= 0) return move;
+
+    const moves = allLegalMoves(color);
+    const scored = moves.map((m) => {
+      const res = applyMoveOn(board, castling, ep, m, color);
+      let s = evaluate(res.board);
+      if (inCheck(opp(color), res.board)) s += color === "w" ? 35 : -35;
+      s += (Math.random() - 0.5) * cfg.noise * 2;
+      return { m, s };
+    });
+    scored.sort((a, b) => (color === "w" ? b.s - a.s : a.s - b.s));
+    const pool = scored.slice(0, Math.min(5, scored.length));
+    return pool[Math.floor(Math.random() * pool.length)].m;
+  }
+
+  function classifyQuality(played, bestMove, beforeEval, afterPlayed, afterBest, color) {
+    if (bestMove && sameMove(played, bestMove)) {
+      return { key: "brilliant", label: "En iyi", text: "Motorun önerdiği hamle." };
+    }
+    const playedGain = color === "w" ? afterPlayed - beforeEval : beforeEval - afterPlayed;
+    const bestGain = color === "w" ? afterBest - beforeEval : beforeEval - afterBest;
+    const loss = bestGain - playedGain;
+    if (loss <= 20) return { key: "good", label: "İyi", text: "Neredeyse en iyi seviye." };
+    if (loss <= 60) return { key: "ok", label: "Normal", text: "Kabul edilebilir hamle." };
+    if (loss <= 150) return { key: "bad", label: "Zayıf", text: "Daha iyi seçenekler vardı." };
+    return { key: "mistake", label: "Hata", text: "Ciddi değerlendirme kaybı." };
+  }
+
+  function formatEval(score) {
+    const pawns = (score / 100).toFixed(2);
+    if (score > 40) return "Beyaz avantajlı (+" + pawns + ")";
+    if (score < -40) return "Siyah avantajlı (" + pawns + ")";
+    return "Dengeli (" + (score >= 0 ? "+" : "") + pawns + ")";
+  }
+
+  /* ---------- Clock ---------- */
+  function formatClock(ms) {
+    if (!clockEnabled) return "—";
+    const t = Math.max(0, Math.ceil(ms / 1000));
+    const m = Math.floor(t / 60);
+    const s = t % 60;
+    return m + ":" + String(s).padStart(2, "0");
+  }
+
+  function syncClockDisplay() {
+    timeWhiteEl.textContent = formatClock(whiteMs);
+    timeBlackEl.textContent = formatClock(blackMs);
+    clockWhiteEl.classList.toggle("active", clockEnabled && clockRunning && clockSide === "w" && !gameOver);
+    clockBlackEl.classList.toggle("active", clockEnabled && clockRunning && clockSide === "b" && !gameOver);
+    clockWhiteEl.classList.toggle("low", clockEnabled && whiteMs > 0 && whiteMs <= 20000);
+    clockBlackEl.classList.toggle("low", clockEnabled && blackMs > 0 && blackMs <= 20000);
+  }
+
+  function stopClockTick() {
+    if (clockRaf) {
+      cancelAnimationFrame(clockRaf);
+      clockRaf = null;
+    }
+  }
+
+  function applyClockDelta() {
+    if (!clockEnabled || !clockRunning || !clockSide || gameOver) return;
+    const now = performance.now();
+    const delta = now - clockLastTick;
+    clockLastTick = now;
+    if (clockSide === "w") whiteMs -= delta;
+    else blackMs -= delta;
+
+    if (whiteMs <= 0 || blackMs <= 0) {
+      whiteMs = Math.max(0, whiteMs);
+      blackMs = Math.max(0, blackMs);
+      clockRunning = false;
+      stopClockTick();
+      onTimeout(whiteMs <= 0 ? "w" : "b");
+      return;
+    }
+    syncClockDisplay();
+  }
+
+  function clockLoop() {
+    applyClockDelta();
+    if (clockRunning && !gameOver) {
+      clockRaf = requestAnimationFrame(clockLoop);
+    }
+  }
+
+  function startClockFor(side) {
+    if (!clockEnabled || gameOver) {
+      clockRunning = false;
+      syncClockDisplay();
+      return;
+    }
+    stopClockTick();
+    clockSide = side;
+    clockRunning = true;
+    clockLastTick = performance.now();
+    syncClockDisplay();
+    clockRaf = requestAnimationFrame(clockLoop);
+  }
+
+  function pauseClock() {
+    if (clockRunning) applyClockDelta();
+    clockRunning = false;
+    stopClockTick();
+    syncClockDisplay();
+  }
+
+  function addIncrement(side) {
+    if (!clockEnabled || !clockInc) return;
+    if (side === "w") whiteMs += clockInc;
+    else blackMs += clockInc;
+  }
+
+  function onTimeout(loser) {
+    if (gameOver) return;
+    gameOver = true;
+    endReason = "sure";
+    botCancel = true;
+    botThinking = false;
+    thinkingText.hidden = true;
+    if (botTimer) {
+      clearTimeout(botTimer);
+      botTimer = null;
+    }
+    pauseClock();
+    const winner = loser === "w" ? "Siyah" : "Beyaz";
+    const loserName = loser === "w" ? "Beyaz" : "Siyah";
+    statusText.textContent = winner + " kazandı — " + loserName + " süresi bitti";
+    buildEndReport();
+    render();
+  }
+
+  function initClocksFromControl() {
+    const tc = TIME_CONTROLS[timeControlKey] || TIME_CONTROLS.unlimited;
+    clockInc = tc.inc || 0;
+    if (tc.base == null) {
+      clockEnabled = false;
+      whiteMs = 0;
+      blackMs = 0;
+      clockRunning = false;
+      clockSide = null;
+      stopClockTick();
+    } else {
+      clockEnabled = true;
+      whiteMs = tc.base;
+      blackMs = tc.base;
+      clockRunning = false;
+      clockSide = null;
+      stopClockTick();
+    }
+    syncClockDisplay();
+  }
+
+  /* ---------- Sound ---------- */
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playTick(kind) {
+    if (!soundEnabled) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    if (kind === "capture") {
+      osc.frequency.value = 220;
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc.start(now);
+      osc.stop(now + 0.13);
+    } else if (kind === "check") {
+      osc.type = "square";
+      osc.frequency.value = 660;
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      osc.start(now);
+      osc.stop(now + 0.2);
+    } else {
+      osc.frequency.value = 440;
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      osc.start(now);
+      osc.stop(now + 0.07);
+    }
+  }
+
+  /* ---------- Prefs ---------- */
+  function loadPrefs() {
+    try {
+      const raw = localStorage.getItem(PREFS_KEY);
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (p.pieceStyle && PIECE_SETS[p.pieceStyle]) pieceStyle = p.pieceStyle;
+      if (p.boardTheme && BOARD_THEMES.includes(p.boardTheme)) boardTheme = p.boardTheme;
+      if (p.uiTheme && UI_THEMES.includes(p.uiTheme)) uiTheme = p.uiTheme;
+      if (typeof p.showCoords === "boolean") showCoords = p.showCoords;
+      if (typeof p.soundEnabled === "boolean") soundEnabled = p.soundEnabled;
+      if (typeof p.boardFlippedManual === "boolean") boardFlippedManual = p.boardFlippedManual;
+      if (p.difficulty && DIFFICULTY[p.difficulty]) difficulty = p.difficulty;
+      if (p.timeControlKey && TIME_CONTROLS[p.timeControlKey]) timeControlKey = p.timeControlKey;
+      if (p.playerColor === "w" || p.playerColor === "b") playerColor = p.playerColor;
+      if (typeof p.bgImage === "string" && p.bgImage.startsWith("data:image/")) bgImage = p.bgImage;
+    } catch (_) { /* ignore */ }
+  }
+
+  function savePrefs() {
+    const data = {
+      pieceStyle,
+      boardTheme,
+      uiTheme,
+      showCoords,
+      soundEnabled,
+      boardFlippedManual,
+      difficulty,
+      timeControlKey,
+      playerColor,
+      bgImage,
+    };
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(data));
+    } catch (_) {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify({ ...data, bgImage: "" }));
+      } catch (_) { /* ignore */ }
+    }
+  }
+
+  function applyBackground() {
+    const has = !!bgImage;
+    document.body.classList.toggle("has-bg", has);
+    if (has) {
+      document.body.style.backgroundImage = 'linear-gradient(var(--scrim), var(--scrim)), url("' + bgImage + '")';
+    } else {
+      document.body.style.backgroundImage = "";
+    }
+    const removeBtn = $("btnBgRemove");
+    if (removeBtn) removeBtn.disabled = !has;
+    const nameEl = $("bgPhotoName");
+    if (nameEl) nameEl.textContent = has ? "Özel fotoğraf" : "Fotoğraf yok";
+  }
+
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const max = 1600;
+          const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+          const w = Math.max(1, Math.round(img.naturalWidth * scale));
+          const h = Math.max(1, Math.round(img.naturalHeight * scale));
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL("image/jpeg", 0.82));
+        } catch (err) {
+          URL.revokeObjectURL(url);
+          reject(err);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error("Görsel okunamadı"));
+      };
+      img.src = url;
+    });
+  }
+
+  function applyPrefsToUI() {
+    $("pieceStyle").value = pieceStyle;
+    $("boardTheme").value = boardTheme;
+    $("uiTheme").value = uiTheme;
+    $("showCoords").checked = showCoords;
+    $("soundEnabled").checked = soundEnabled;
+    $("difficulty").value = difficulty;
+    $("timeControl").value = timeControlKey;
+    $("playerColor").value = playerColor;
+    document.body.dataset.theme = boardTheme;
+    document.body.dataset.uiTheme = uiTheme;
+    document.body.dataset.pieces = pieceStyle;
+    document.body.classList.toggle("hide-coords", !showCoords);
+    applyBackground();
+  }
+
+  function saveUndo() {
+    undoStack.push({
+      board: cloneBoard(board),
+      turn,
+      castling: { ...castling },
+      ep: ep ? { ...ep } : null,
+      halfmove,
+      fullmove,
+      lastMove: lastMove ? JSON.parse(JSON.stringify(lastMove)) : null,
+      moveRecords: moveRecords.map((r) => ({ ...r, move: { ...r.move, from: { ...r.move.from }, to: { ...r.move.to } } })),
+      gameOver,
+      endReason,
+      whiteMs,
+      blackMs,
+      clockSide,
+      clockEnabled,
+      clockInc,
+    });
+  }
+
+  function runMoveAnimation(anim) {
+    if (!anim) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const moving = [];
+    for (const seg of anim.segments) {
+      const fromSq = boardEl.querySelector('.sq[data-r="' + seg.from.r + '"][data-c="' + seg.from.c + '"]');
+      const toSq = boardEl.querySelector('.sq[data-r="' + seg.to.r + '"][data-c="' + seg.to.c + '"]');
+      const piece = toSq ? toSq.querySelector(".piece") : null;
+      if (!fromSq || !toSq || !piece) continue;
+      const a = fromSq.getBoundingClientRect();
+      const b = toSq.getBoundingClientRect();
+      const dx = (a.left + a.width / 2) - (b.left + b.width / 2);
+      const dy = (a.top + a.height / 2) - (b.top + b.height / 2);
+      piece.classList.add("moving");
+      piece.style.transition = "none";
+      piece.style.transform = "translate(" + dx + "px, " + dy + "px)";
+      moving.push(piece);
+    }
+    if (anim.ghost) {
+      const gsq = boardEl.querySelector('.sq[data-r="' + anim.ghost.r + '"][data-c="' + anim.ghost.c + '"]');
+      if (gsq) {
+        const wrap = document.createElement("span");
+        wrap.className = "capture-fade";
+        const gp = document.createElement("span");
+        gp.className = "piece " + anim.ghost.c;
+        gp.textContent = pieceChar(anim.ghost.c, anim.ghost.t);
+        wrap.appendChild(gp);
+        gsq.appendChild(wrap);
+        window.setTimeout(() => wrap.remove(), 260);
+      }
+    }
+    if (!moving.length) return;
+    void boardEl.offsetWidth;
+    for (const piece of moving) {
+      piece.style.transition = "transform 0.18s ease-out";
+      piece.style.transform = "translate(0, 0)";
+    }
+    window.setTimeout(() => {
+      for (const piece of moving) {
+        if (!piece.isConnected) continue;
+        piece.style.transition = "";
+        piece.style.transform = "";
+        piece.classList.remove("moving");
+      }
+    }, 220);
+  }
+
+  function makeMove(move, byBot) {
+    if (gameOver || botThinking) return false;
+    const color = turn;
+    const legal = allLegalMoves(color).some((m) => sameMove(m, move));
+    if (!legal) return false;
+
+    pauseClock();
+
+    const beforeBoard = cloneBoard(board);
+    const beforeCast = { ...castling };
+    const beforeEp = ep ? { ...ep } : null;
+    const beforeEval = evaluate(board);
+    const depthHint = Math.min(3, Math.max(1, DIFFICULTY[difficulty].depth));
+    const bestInfo = searchBest(color, depthHint);
+    let afterBest = beforeEval;
+    if (bestInfo.move) {
+      afterBest = evaluate(applyMoveOn(beforeBoard, beforeCast, beforeEp, bestInfo.move, color).board);
+    }
+
+    saveUndo();
+
+    const notationBase = algebraic(move, board, color, castling, ep);
+    const res = applyMoveOn(board, castling, ep, move, color);
+    board = res.board;
+    castling = res.castling;
+    ep = res.ep;
+
+    const afterPlayed = evaluate(board);
+    let notation = notationBase;
+    const next = opp(color);
+    const nextMoves = allLegalMoves(next);
+    if (inCheck(next)) notation += nextMoves.length ? "+" : "#";
+
+    const quality = classifyQuality(move, bestInfo.move, beforeEval, afterPlayed, afterBest, color);
+    const record = {
+      notation,
+      color,
+      quality,
+      beforeEval,
+      afterEval: afterPlayed,
+      bestNotation: bestInfo.move ? algebraic(bestInfo.move, beforeBoard, color, beforeCast, beforeEp) : "—",
+      captured: res.captured,
+      move: {
+        from: { ...move.from },
+        to: { ...move.to },
+        promo: move.promo,
+        castle: move.castle,
+        enPassant: move.enPassant,
+      },
+      byBot: !!byBot,
+    };
+
+    const movedPiece = beforeBoard[move.from.r][move.from.c];
+    halfmove = (move.capture || move.enPassant || movedPiece.t === "P") ? 0 : halfmove + 1;
+    if (color === "b") fullmove += 1;
+    turn = next;
+    lastMove = { from: { ...move.from }, to: { ...move.to } };
+    moveRecords.push(record);
+
+    selected = null;
+    legalForSelected = [];
+    pendingPromotion = null;
+    promotionModal.hidden = true;
+
+    addIncrement(color);
+
+    if (res.captured || move.enPassant) playTick("capture");
+    else if (inCheck(next)) playTick("check");
+    else playTick("move");
+
+    const segments = [{ from: { ...move.from }, to: { ...move.to } }];
+    if (move.castle === "K") {
+      segments.push({ from: { r: move.from.r, c: 7 }, to: { r: move.from.r, c: 5 } });
+    } else if (move.castle === "Q") {
+      segments.push({ from: { r: move.from.r, c: 0 }, to: { r: move.from.r, c: 3 } });
+    }
+    let ghost = null;
+    if (move.enPassant) {
+      const cr = color === "w" ? move.to.r + 1 : move.to.r - 1;
+      const cp = beforeBoard[cr][move.to.c];
+      if (cp) ghost = { r: cr, c: move.to.c, c: cp.c, t: cp.t };
+    } else {
+      const cp = beforeBoard[move.to.r][move.to.c];
+      if (cp) ghost = { r: move.to.r, c: move.to.c, c: cp.c, t: cp.t };
+    }
+
+    updateAnalysis(record);
+    checkGameEnd();
+    render();
+
+    if (!gameOver) {
+      startClockFor(turn);
+      maybeBotTurn();
+    } else {
+      pauseClock();
+    }
+    runMoveAnimation({ segments, ghost });
+    return true;
+  }
+
+  function checkGameEnd() {
+    const moves = allLegalMoves(turn);
+    if (moves.length) {
+      if (halfmove >= 100) {
+        gameOver = true;
+        endReason = "elli_hamle";
+        pauseClock();
+        buildEndReport();
+      }
+      return;
+    }
+    gameOver = true;
+    endReason = inCheck(turn) ? "mat" : "pat";
+    pauseClock();
+    buildEndReport();
+  }
+
+  function buildEndReport() {
+    const mistakes = moveRecords.filter((r) => r.quality.key === "mistake" || r.quality.key === "bad");
+    const playerMistakes = mistakes.filter((r) => !r.byBot);
+    const botMistakes = mistakes.filter((r) => r.byBot);
+    let result = "";
+    if (endReason === "mat") {
+      const winner = opp(turn) === "w" ? "Beyaz" : "Siyah";
+      const loser = turn === "w" ? "Beyaz" : "Siyah";
+      result = winner + " kazandı (şah mat). " + loser + " mat oldu.";
+    } else if (endReason === "pat") {
+      result = "Oyun berabere (pat).";
+    } else if (endReason === "elli_hamle") {
+      result = "Oyun berabere (50 hamle kuralı).";
+    } else if (endReason === "sure") {
+      const loser = whiteMs <= 0 ? "Beyaz" : "Siyah";
+      const winner = whiteMs <= 0 ? "Siyah" : "Beyaz";
+      result = winner + " kazandı (süre). " + loser + " süreyi kaybetti.";
+    } else {
+      result = "Oyun bitti.";
+    }
+
+    let detail = result + "\n\n";
+    if (!mistakes.length) {
+      detail += "Belirgin bir hata kaydedilmedi; oyun dengeli geçti.";
+    } else {
+      detail += "Zayıf/hatalı hamleler:\n";
+      mistakes.slice(0, 8).forEach((r, i) => {
+        const who = r.byBot ? "Bot" : "Siz";
+        detail += (i + 1) + ") " + who + ": " + r.notation + " (" + r.quality.label + "). Öneri: " + r.bestNotation + "\n";
+      });
+      detail += "\nÖzet: Siz " + playerMistakes.length + " zayıf hamle, bot " + botMistakes.length + " zayıf hamle yaptı.";
+    }
+    endReport.textContent = detail;
+  }
+
+  function updateAnalysis(record) {
+    evalText.textContent = "Değerlendirme: " + formatEval(evaluate(board));
+    const side = turn;
+    if (!gameOver) {
+      const hintDepth = Math.min(2, Math.max(1, DIFFICULTY[difficulty].depth));
+      const hint = searchBest(side, hintDepth);
+      if (hint.move) {
+        bestMoveText.textContent =
+          "En iyi hamle (" + (side === "w" ? "beyaz" : "siyah") + "): " +
+          algebraic(hint.move, board, side, castling, ep);
+      } else {
+        bestMoveText.textContent = "En iyi hamle: —";
+      }
+    } else {
+      bestMoveText.textContent = "En iyi hamle: —";
+    }
+
+    moveQuality.className = "quality " + record.quality.key;
+    moveQuality.textContent =
+      "Son hamle: " + record.notation + " — " + record.quality.label + ". " + record.quality.text +
+      (record.bestNotation !== record.notation ? " (Öneri: " + record.bestNotation + ")" : "");
+
+    const li = document.createElement("li");
+    const who = record.byBot ? "Bot" : "Siz";
+    li.textContent = who + " " + record.notation + " → " + record.quality.label;
+    analysisLog.prepend(li);
+  }
+
+  function refreshStaticAnalysis() {
+    evalText.textContent = "Değerlendirme: " + formatEval(evaluate(board));
+    if (gameOver) {
+      bestMoveText.textContent = "En iyi hamle: —";
+      return;
+    }
+    const hintDepth = Math.min(2, Math.max(1, DIFFICULTY[difficulty].depth));
+    const hint = searchBest(turn, hintDepth);
+    if (hint.move) {
+      bestMoveText.textContent =
+        "En iyi hamle (" + (turn === "w" ? "beyaz" : "siyah") + "): " +
+        algebraic(hint.move, board, turn, castling, ep);
+    } else {
+      bestMoveText.textContent = "En iyi hamle: —";
+    }
+  }
+
+  function undo() {
+    if (botThinking || !undoStack.length) return;
+    botCancel = true;
+    if (botTimer) {
+      clearTimeout(botTimer);
+      botTimer = null;
+    }
+    pauseClock();
+
+    let restored = undoStack.pop();
+    if (restored && restored.turn !== playerColor && undoStack.length) {
+      restored = undoStack.pop();
+    }
+    if (!restored) return;
+
+    board = cloneBoard(restored.board);
+    turn = restored.turn;
+    castling = { ...restored.castling };
+    ep = restored.ep ? { ...restored.ep } : null;
+    halfmove = restored.halfmove;
+    fullmove = restored.fullmove;
+    lastMove = restored.lastMove;
+    moveRecords = restored.moveRecords;
+    gameOver = restored.gameOver;
+    endReason = restored.endReason;
+    whiteMs = restored.whiteMs;
+    blackMs = restored.blackMs;
+    clockEnabled = restored.clockEnabled;
+    clockInc = restored.clockInc;
+    selected = null;
+    legalForSelected = [];
+    pendingPromotion = null;
+    promotionModal.hidden = true;
+    botThinking = false;
+    thinkingText.hidden = true;
+    botCancel = false;
+
+    rebuildPanelsFromRecords();
+    render();
+    syncClockDisplay();
+    if (!gameOver) {
+      startClockFor(turn);
+      maybeBotTurn();
+    }
+  }
+
+  function rebuildPanelsFromRecords() {
+    moveListEl.innerHTML = "";
+    analysisLog.innerHTML = "";
+    moveRecords.forEach((r, idx) => {
+      const li = document.createElement("li");
+      li.className = r.quality.key;
+      const num = Math.floor(idx / 2) + 1;
+      li.textContent = (r.color === "w" ? num + ". " : "") + r.notation + " (" + r.quality.label + ")";
+      moveListEl.appendChild(li);
+
+      const al = document.createElement("li");
+      al.textContent = (r.byBot ? "Bot" : "Siz") + " " + r.notation + " → " + r.quality.label;
+      analysisLog.prepend(al);
+    });
+    if (moveRecords.length) {
+      const last = moveRecords[moveRecords.length - 1];
+      moveQuality.className = "quality " + last.quality.key;
+      moveQuality.textContent = "Son hamle: " + last.notation + " — " + last.quality.label + ". " + last.quality.text;
+    } else {
+      moveQuality.className = "quality";
+      moveQuality.textContent = "Son hamle: —";
+    }
+    if (gameOver) buildEndReport();
+    else endReport.textContent = "Oyun devam ediyor.";
+    refreshStaticAnalysis();
+  }
+
+  function newGame() {
+    botCancel = true;
+    if (botTimer) {
+      clearTimeout(botTimer);
+      botTimer = null;
+    }
+    pauseClock();
+
+    playerColor = $("playerColor").value;
+    difficulty = $("difficulty").value;
+    timeControlKey = $("timeControl").value;
+    savePrefs();
+
+    board = startPosition();
+    turn = "w";
+    castling = { wK: true, wQ: true, bK: true, bQ: true };
+    ep = null;
+    halfmove = 0;
+    fullmove = 1;
+    undoStack = [];
+    moveRecords = [];
+    selected = null;
+    legalForSelected = [];
+    lastMove = null;
+    gameOver = false;
+    endReason = "";
+    botThinking = false;
+    botCancel = false;
+    pendingPromotion = null;
+    promotionModal.hidden = true;
+    thinkingText.hidden = true;
+    moveListEl.innerHTML = "";
+    analysisLog.innerHTML = "";
+    moveQuality.className = "quality";
+    moveQuality.textContent = "Son hamle: —";
+    endReport.textContent = "Oyun devam ediyor.";
+
+    initClocksFromControl();
+    render();
+    refreshStaticAnalysis();
+    startClockFor("w");
+    maybeBotTurn();
+  }
+
+  function boardOrientationWhiteBottom() {
+    const baseWhite = playerColor === "w";
+    return boardFlippedManual ? !baseWhite : baseWhite;
+  }
+
+  function logicalFromDisplay(dr, dc) {
+    if (boardOrientationWhiteBottom()) return { r: dr, c: dc };
+    return { r: 7 - dr, c: 7 - dc };
+  }
+
+  function render() {
+    boardEl.innerHTML = "";
+    const whiteBottom = boardOrientationWhiteBottom();
+    const flipped = !whiteBottom;
+    for (let dr = 0; dr < 8; dr++) {
+      for (let dc = 0; dc < 8; dc++) {
+        const { r, c } = logicalFromDisplay(dr, dc);
+        const sq = document.createElement("div");
+        const isLight = (r + c) % 2 === 0;
+        sq.className = "sq " + (isLight ? "light" : "dark");
+        sq.dataset.r = String(r);
+        sq.dataset.c = String(c);
+
+        if (selected && selected.r === r && selected.c === c) sq.classList.add("selected");
+        if (lastMove && ((lastMove.from.r === r && lastMove.from.c === c) || (lastMove.to.r === r && lastMove.to.c === c))) {
+          sq.classList.add("last");
+        }
+        const k = findKing(turn);
+        if (gameOver && endReason === "mat" && k && k.r === r && k.c === c) sq.classList.add("check");
+        else if (!gameOver && inCheck(turn) && k && k.r === r && k.c === c) sq.classList.add("check");
+
+        if ((!flipped && dr === 7) || (flipped && dr === 0)) {
+          const file = document.createElement("span");
+          file.className = "coord file";
+          file.textContent = FILES[c];
+          sq.appendChild(file);
+        }
+        if ((!flipped && dc === 0) || (flipped && dc === 7)) {
+          const rank = document.createElement("span");
+          rank.className = "coord rank";
+          rank.textContent = String(8 - r);
+          sq.appendChild(rank);
+        }
+
+        const legal = legalForSelected.find((m) => m.to.r === r && m.to.c === c);
+        if (legal) {
+          if (board[r][c] || legal.enPassant) {
+            const ring = document.createElement("span");
+            ring.className = "capture-ring";
+            sq.appendChild(ring);
+          } else {
+            const dot = document.createElement("span");
+            dot.className = "dot";
+            sq.appendChild(dot);
+          }
+        }
+
+        const p = board[r][c];
+        if (p) {
+          const span = document.createElement("span");
+          span.className = "piece " + p.c;
+          span.textContent = pieceChar(p.c, p.t);
+          span.draggable = !botThinking && !gameOver && p.c === playerColor && turn === playerColor;
+          span.addEventListener("dragstart", (e) => onDragStart(e, r, c));
+          span.addEventListener("dragend", onDragEnd);
+          sq.appendChild(span);
+        }
+
+        sq.addEventListener("click", () => onSquareClick(r, c));
+        sq.addEventListener("dragover", (e) => e.preventDefault());
+        sq.addEventListener("drop", (e) => onDrop(e, r, c));
+        boardEl.appendChild(sq);
+      }
+    }
+
+    if (botThinking) {
+      statusText.textContent = "Bot düşünüyor…";
+      thinkingText.hidden = false;
+    } else if (gameOver) {
+      thinkingText.hidden = true;
+      if (endReason === "mat") {
+        statusText.textContent = (opp(turn) === "w" ? "Beyaz" : "Siyah") + " kazandı — şah mat!";
+      } else if (endReason === "pat") {
+        statusText.textContent = "Pat — berabere";
+      } else if (endReason === "elli_hamle") {
+        statusText.textContent = "Berabere — 50 hamle kuralı";
+      } else if (endReason === "sure") {
+        const loser = whiteMs <= 0 ? "Beyaz" : "Siyah";
+        const winner = whiteMs <= 0 ? "Siyah" : "Beyaz";
+        statusText.textContent = winner + " kazandı — " + loser + " süresi bitti";
+      } else {
+        statusText.textContent = "Oyun bitti";
+      }
+      if (endReason && endReport.textContent === "Oyun devam ediyor.") buildEndReport();
+    } else {
+      thinkingText.hidden = true;
+      const side = turn === "w" ? "Beyaz" : "Siyah";
+      const check = inCheck(turn) ? " — şah!" : "";
+      statusText.textContent = side + "ın sırası" + check;
+    }
+
+    moveListEl.innerHTML = "";
+    for (let i = 0; i < moveRecords.length; i += 2) {
+      const w = moveRecords[i];
+      const b = moveRecords[i + 1];
+      const li = document.createElement("li");
+      li.className = w.quality.key;
+      li.textContent =
+        (i / 2 + 1) + ". " + w.notation +
+        (b ? "  " + b.notation : "");
+      moveListEl.appendChild(li);
+    }
+
+    const byW = [];
+    const byB = [];
+    moveRecords.forEach((rec) => {
+      if (!rec.captured) return;
+      const ch = pieceChar(rec.captured.c, rec.captured.t);
+      if (rec.color === "w") byW.push(ch);
+      else byB.push(ch);
+    });
+    capturedByWhite.textContent = byW.join(" ") || "—";
+    capturedByBlack.textContent = byB.join(" ") || "—";
+    syncClockDisplay();
+  }
+
+  function onDragStart(e, r, c) {
+    if (botThinking || gameOver || turn !== playerColor) {
+      e.preventDefault();
+      return;
+    }
+    const p = board[r][c];
+    if (!p || p.c !== playerColor) {
+      e.preventDefault();
+      return;
+    }
+    dragFrom = { r, c };
+    selected = { r, c };
+    legalForSelected = allLegalMoves(turn).filter((m) => m.from.r === r && m.from.c === c);
+    e.dataTransfer.setData("text/plain", r + "," + c);
+    e.dataTransfer.effectAllowed = "move";
+    if (e.target.classList) e.target.classList.add("dragging");
+    render();
+  }
+
+  function onDragEnd(e) {
+    if (e.target.classList) e.target.classList.remove("dragging");
+    dragFrom = null;
+  }
+
+  function onDrop(e, r, c) {
+    e.preventDefault();
+    if (!dragFrom) return;
+    tryPlayerMove(dragFrom.r, dragFrom.c, r, c);
+    dragFrom = null;
+  }
+
+  function onSquareClick(r, c) {
+    if (botThinking || gameOver || pendingPromotion) return;
+    if (turn !== playerColor) return;
+
+    if (selected) {
+      const match = legalForSelected.find((m) => m.to.r === r && m.to.c === c);
+      if (match) {
+        tryPlayerMove(selected.r, selected.c, r, c);
+        return;
+      }
+      const p = board[r][c];
+      if (p && p.c === playerColor) {
+        selected = { r, c };
+        legalForSelected = allLegalMoves(turn).filter((m) => m.from.r === r && m.from.c === c);
+        render();
+        return;
+      }
+      selected = null;
+      legalForSelected = [];
+      render();
+      return;
+    }
+
+    const p = board[r][c];
+    if (p && p.c === playerColor) {
+      selected = { r, c };
+      legalForSelected = allLegalMoves(turn).filter((m) => m.from.r === r && m.from.c === c);
+      render();
+    }
+  }
+
+  function tryPlayerMove(fr, fc, tr, tc) {
+    const candidates = allLegalMoves(turn).filter(
+      (m) => m.from.r === fr && m.from.c === fc && m.to.r === tr && m.to.c === tc
+    );
+    if (!candidates.length) {
+      selected = null;
+      legalForSelected = [];
+      render();
+      return;
+    }
+    const needsPromo = candidates.some((m) => m.promo);
+    if (needsPromo) {
+      pendingPromotion = { fr, fc, tr, tc, candidates };
+      showPromotion(turn);
+      return;
+    }
+    makeMove(candidates[0], false);
+  }
+
+  function showPromotion(color) {
+    promoChoices.innerHTML = "";
+    for (const t of PROMO_ORDER) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.title = t;
+      const glyph = document.createElement("span");
+      glyph.className = "piece " + color;
+      glyph.textContent = pieceChar(color, t);
+      btn.appendChild(glyph);
+      btn.addEventListener("click", () => {
+        const move = pendingPromotion.candidates.find((m) => m.promo === t);
+        pendingPromotion = null;
+        promotionModal.hidden = true;
+        if (move) makeMove(move, false);
+      });
+      promoChoices.appendChild(btn);
+    }
+    promotionModal.hidden = false;
+  }
+
+  function maybeBotTurn() {
+    if (gameOver || botThinking) return;
+    if (turn === playerColor) return;
+    botThinking = true;
+    botCancel = false;
+    thinkingText.hidden = false;
+    statusText.textContent = "Bot düşünüyor…";
+    render();
+
+    const cfg = DIFFICULTY[difficulty];
+
+    if (cfg.iterative) {
+      // Hardcore: async iterative deepening; UI stays responsive via yields
+      (async () => {
+        let move = null;
+        try {
+          move = await searchHardcore(turn, cfg);
+        } catch (_) {
+          move = chooseBotMoveSync();
+        }
+        if (botCancel || gameOver) {
+          botThinking = false;
+          thinkingText.hidden = true;
+          render();
+          return;
+        }
+        botThinking = false;
+        thinkingText.hidden = true;
+        if (move) makeMove(move, true);
+        else {
+          checkGameEnd();
+          render();
+        }
+      })();
+      return;
+    }
+
+    const delay = cfg.thinkMs[0] + Math.random() * (cfg.thinkMs[1] - cfg.thinkMs[0]);
+    botTimer = setTimeout(() => {
+      botTimer = null;
+      if (botCancel || gameOver) {
+        botThinking = false;
+        thinkingText.hidden = true;
+        render();
+        return;
+      }
+      botThinking = false;
+      thinkingText.hidden = true;
+      const move = chooseBotMoveSync();
+      if (move) makeMove(move, true);
+      else {
+        checkGameEnd();
+        render();
+      }
+    }, delay);
+  }
+
+  // Wire UI
+  $("btnStart").addEventListener("click", () => {
+    const intro = $("intro");
+    if (!intro || intro.hidden) return;
+    intro.hidden = true;
+    document.body.classList.remove("intro-open");
+    newGame();
+  });
+  $("btnNew").addEventListener("click", newGame);
+  $("btnUndo").addEventListener("click", undo);
+  $("playerColor").addEventListener("change", () => {
+    playerColor = $("playerColor").value;
+    savePrefs();
+    if (!moveRecords.length) newGame();
+    else render();
+  });
+  $("difficulty").addEventListener("change", () => {
+    difficulty = $("difficulty").value;
+    savePrefs();
+  });
+  $("timeControl").addEventListener("change", () => {
+    timeControlKey = $("timeControl").value;
+    savePrefs();
+    if (!moveRecords.length) newGame();
+  });
+  $("pieceStyle").addEventListener("change", () => {
+    pieceStyle = $("pieceStyle").value;
+    document.body.dataset.pieces = pieceStyle;
+    savePrefs();
+    render();
+  });
+  $("boardTheme").addEventListener("change", () => {
+    boardTheme = $("boardTheme").value;
+    document.body.dataset.theme = boardTheme;
+    savePrefs();
+  });
+  $("uiTheme").addEventListener("change", () => {
+    if (!UI_THEMES.includes($("uiTheme").value)) return;
+    uiTheme = $("uiTheme").value;
+    document.body.dataset.uiTheme = uiTheme;
+    savePrefs();
+  });
+  $("showCoords").addEventListener("change", () => {
+    showCoords = $("showCoords").checked;
+    document.body.classList.toggle("hide-coords", !showCoords);
+    savePrefs();
+  });
+  $("soundEnabled").addEventListener("change", () => {
+    soundEnabled = $("soundEnabled").checked;
+    if (soundEnabled) ensureAudio();
+    savePrefs();
+  });
+  $("btnFlip").addEventListener("click", () => {
+    boardFlippedManual = !boardFlippedManual;
+    savePrefs();
+    render();
+  });
+  $("bgPhotoInput").addEventListener("change", async () => {
+    const input = $("bgPhotoInput");
+    const file = input.files && input.files[0];
+    if (!file) return;
+    if (file.type && !file.type.startsWith("image/")) {
+      $("bgPhotoName").textContent = "Görsel dosyası seçin";
+      input.value = "";
+      return;
+    }
+    $("bgPhotoName").textContent = "Yükleniyor…";
+    try {
+      bgImage = await compressImage(file);
+      applyBackground();
+      savePrefs();
+    } catch (_) {
+      $("bgPhotoName").textContent = "Fotoğraf yüklenemedi";
+    }
+    input.value = "";
+  });
+  $("btnBgRemove").addEventListener("click", () => {
+    bgImage = "";
+    applyBackground();
+    savePrefs();
+  });
+
+  loadPrefs();
+  applyPrefsToUI();
+})();

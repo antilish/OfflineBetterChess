@@ -1,0 +1,104 @@
+# Satranç — Bilgisayara Karşı
+
+Tarayıcıda açılan, internet ve kurulum gerektirmeyen bir satranç uygulaması. Tam kurallarla oynanır; yerleşik minimax/alfa-beta motoruyla (Hardcore dahil) bota karşı mücadele edilir. Satranç saati, temalar, ses ve hamle analizi Türkçe arayüzde sunulur.
+
+## Nasıl açılır? (masaüstü)
+
+1. `index.html` dosyasına çift tıklayın (veya tarayıcıda dosyayı açın).
+2. Renk, zorluk ve süre seçin.
+3. **Yeni Oyun** ile başlayın.
+
+Gerekli dosyalar: `index.html`, `style.css`, `app.js`.
+
+## Telefonda çevrimdışı kullanım
+
+1. Bilgisayarda `tek-dosya.html` dosyasını bulun (tüm CSS/JS gömülü tek dosya).
+2. Dosyayı telefona kopyalayın (USB, Bluetooth, e-posta, dosya yöneticisi vb.).
+3. Telefonda dosyaya dokunup **Chrome / Safari / Firefox** ile açın.
+4. İnterneti kapatarak da oynayabilirsiniz — harici kütüphane veya CDN yok.
+
+İpucu: Dikey ekranda tahta ekrana sığacak şekilde ölçeklenir; paneller alt alta gelir. Dokunmatik için butonlar ve kareler yeterince büyüktür.
+
+## Android uygulaması (APK)
+
+`Satranc.apk` dosyası, aynı oyunu içeren kurulabilir bir Android uygulamasıdır (Android 7.0 ve üzeri, internet izni istemez).
+
+1. `satranc/Satranc.apk` dosyasını telefona kopyalayın (USB, Bluetooth, e-posta vb.).
+2. Telefondaki dosya yöneticisinden dosyaya dokunun.
+3. "Bilinmeyen kaynaklardan kuruluma izin ver" sorusuna izin verin ve kurun.
+4. Ana ekranda **Satranç** simgesi (at) çıkar; dokunup oynayın. Tamamen çevrimdışıdır.
+
+Kaynak ve yeniden derleme: `android/` klasörü. `index.html`, `style.css` veya `app.js` değiştiğinde önce `node satranc/build-single.mjs` ile `tek-dosya.html` yenilenir. `build.sh` bu dosyayı `android/assets/index.html` olarak kopyalar ve `bash satranc/android/build.sh` yeni APK'yı üretir (JDK 17 ve Android SDK gerekir).
+
+## Ne yapar?
+
+- **Kurallar:** Yasal hamleler, rok, geçerken alma, piyon terfisi, şah / mat / pat, 50 hamle kuralı
+- **Kontroller:** Tıkla-oyna veya sürükle-bırak, hamle listesi, geri al, yeni oyun
+- **Bot:** Kolay / orta / zor / **Hardcore** (derin arama + quiescence; “Bot düşünüyor…” ile UI donmaz)
+- **Saat:** 3+0, 3+2, 5+0, 10+0, 15+10, 20+0 veya sınırsız; süre bitince kayıp
+- **Özelleştirme:** 9 uygulama teması (Gece, Gündüz, Okyanus, Orman, Gül, Kum, Lavanta, Buz, Kömür), 8 taş takımı (Klasik, Dolgun, Kontur, Rozet, Minimal, Kutu, Harf, Kabartma), 11 tahta teması, arka plan fotoğrafı, koordinatlar, tahtayı çevir, Web Audio tık sesleri; tercihler `localStorage` ile hatırlanır
+- **Giriş ekranı:** Açılışta sade bir karşılama ekranı; “Ali Deniz tarafından yapıldı” yazısı burada yer alır
+- **Analiz:** Değerlendirme, en iyi hamle, kalite sınıflaması, oyun sonu raporu
+- **Arayüz:** Tamamen Türkçe, mobil uyumlu
+
+## Lisans
+
+Bu proje **GPL-3.0-or-later** lisansı ile açıktır. Lisans metni: `LICENSE`.
+Telif hakkı (C) 2026 Ali Deniz.
+
+## F-Droid ve açık kaynak depo
+
+F-Droid'e başvuru için kaynak kodun herkese açık bir Git deposunda olması gerekir
+(ör. GitHub). Depoda bulunan F-Droid dosyaları:
+
+- `LICENSE`: GPL-3.0 lisans metni
+- `fastlane/metadata/android/en-US/`: kısa ve uzun açıklama, 512 px ikon, telefon ekran görüntüleri, sürüm notları (`changelogs/3.txt`)
+- `fdroid/com.aiekipsatranc.app.yml`: fdroiddata deposuna eklenecek derleme tarifi
+- `android/build-fdroid.sh`: F-Droid derleme sunucusunun kullandığı Linux betiği (imzasız APK üretir)
+- `android/make-single.pl`: `tek-dosya.html` dosyasını kaynaktan üreten Perl betiği (F-Droid tarafında Node gerekmez)
+
+Linux'ta derleme (imzasız APK):
+
+```bash
+ANDROID_HOME=/yol/android-sdk bash android/build-fdroid.sh
+# çıktı: android/build/Satranc-unsigned.apk
+```
+
+Gerekli: JDK 17+, Android SDK (`platforms;android-34`, `build-tools;34.0.0`), perl.
+
+F-Droid sürümü F-Droid'in kendi imzasıyla imzalanır. Bu yüzden telefonda kurulu
+`Satranc.apk` dosyasının üstüne kurulamaz; önce eski sürüm kaldırılmalıdır.
+
+## Zorluklar
+
+| Seviye    | Arama                         | Davranış                                      |
+|-----------|-------------------------------|-----------------------------------------------|
+| Kolay     | Derinlik 1                    | Kısa düşünme, rastgele sapma                  |
+| Orta      | Derinlik 2                    | Orta düşünme, hafif sapma                     |
+| Zor       | Derinlik 3                    | Daha uzun düşünme, en iyi hamleye yakın       |
+| Hardcore  | İteratif 4–5 + quiescence     | Belirgin şekilde daha güçlü; ~3–8 sn (≤10 sn) |
+
+## Bu güncellemede eklenenler (özet)
+
+- Giriş ekranı: sade başlık, “Ali Deniz tarafından yapıldı” yazısı ve Başla düğmesi (emoji ve parlayan öğe yok)
+- Taş animasyonu: hamle eden taş (ve rokta kale) hedef kareye kayar; alınan taş söner
+- 8 taş takımı: Klasik, Dolgun, Kontur, Rozet, Minimal, Kutu, Harf, Kabartma
+- 9 uygulama teması: Gece, Gündüz, Okyanus, Orman, Gül, Kum, Lavanta, Buz, Kömür
+- 11 tahta teması: Turuncu, Ahşap, Orman, Arduvaz, Nane, Okyanus, Gül, Kum, Gece Mavisi, Mermer, Ceviz
+- Arka plan fotoğrafı: cihazdan görsel seçme, kaldırma ve hatırlama (APK'da dosya seçici desteklenir)
+- 20+0 süre seçeneği
+- Arayüz sadeleştirildi: düz kartlar, gölgesiz düğmeler, ışıma ve süsleme yok
+- `build-single.mjs`: tek dosyalık sürümü tek komutla üretir
+
+## Sınırlar
+
+- Hardcore bile turnuva motoru (Stockfish vb.) değildir.
+- Analiz hızlı sezgisel değerlendirmeye dayanır.
+- Üçlü tekrar / yetersiz malzeme beraberesi basitleştirilmiştir.
+- Çevrimdışı tek cihaz içindir; çevrimiçi çok oyunculu yok.
+
+## Test notları
+
+- `node --check app.js` ile sözdizimi doğrulanabilir.
+- `tek-dosya.html` içinde `<style>` ve `<script>` gömülü olmalı; `style.css` / `app.js` referansı olmamalı.
+- Tarayıcıda yeni oyun, saat, Hardcore (“Bot düşünüyor…”), tema/taş değişimi ve geri al deneyin.

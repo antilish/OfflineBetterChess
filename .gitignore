@@ -1,0 +1,11 @@
+# Derleme çıktıları
+Satranc.apk
+Satranc.apk.idsig
+tek-dosya.html
+android/assets/
+android/build/
+android/res.zip
+
+# İmza anahtarı ve yerel artıklar
+android/satranc.keystore
+.ai-ekip/

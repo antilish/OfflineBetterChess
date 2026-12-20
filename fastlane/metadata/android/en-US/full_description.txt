@@ -1,0 +1,19 @@
+Çevrimdışı satranç uygulaması. İnternet gerekmez.
+Reklam ve izleme yoktur.
+
+Bilgisayara karşı tek başınıza oynarsınız. Satrancın tüm kuralları
+geçerlidir: rok, geçerken alma, piyon terfisi, şah, mat ve pat.
+
+Özellikler:
+* Dört zorluk seviyesi: Kolay, Orta, Zor ve Hardcore
+* Satranç saati: sınırsız, 3+0, 3+2, 5+0, 10+0, 15+10 ve 20+0
+* Geri al, hamle listesi, yeni oyun ve oyun sonu analizi
+* 9 uygulama teması, 11 tahta teması ve 8 taş takımı
+* Arka plana kendi fotoğrafınızı koyabilirsiniz
+* Taşlar hedef kareye kayarak gider; alınan taş söner
+* İnce tık sesleri (Web Audio)
+
+Açılışta sade bir giriş ekranı vardır. Tercihleriniz cihazda saklanır.
+Uygulama internet izni istemez ve tamamen çevrimdışı çalışır.
+
+Kaynak kodu GPL-3.0-or-later lisansı ile açıktır.
