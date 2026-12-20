@@ -1,5 +1,5 @@
-Çevrimdışı satranç uygulaması. İnternet gerekmez.
-Reklam ve izleme yoktur.
+OfflineBetterChess çevrimdışı bir satranç uygulamasıdır.
+Ücretsizdir; reklam, izleme ve uygulama içi alım yoktur. İnternet gerekmez.
 
 Bilgisayara karşı tek başınıza oynarsınız. Satrancın tüm kuralları
 geçerlidir: rok, geçerken alma, piyon terfisi, şah, mat ve pat.

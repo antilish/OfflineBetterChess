@@ -1,7 +1,7 @@
-İlk F-Droid sürümü (1.2).
+Sürüm 1.3: uygulamanın adı OfflineBetterChess oldu.
 * Giriş ekranı: sade karşılama, "Ali Deniz tarafından yapıldı" yazısı
 * Taş animasyonu: taşlar hedef kareye kayar, alınan taş söner
 * 8 taş takımı, 9 uygulama teması, 11 tahta teması
 * Arka plan fotoğrafı seçme
 * 20+0 süre seçeneği
-* Sade arayüz: emoji, parlama ve gölge yok
+* Hamle listesi numaraları düzeltildi

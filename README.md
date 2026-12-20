@@ -1,4 +1,4 @@
-# Satranç — Bilgisayara Karşı
+# OfflineBetterChess — Bilgisayara Karşı
 
 Tarayıcıda açılan, internet ve kurulum gerektirmeyen bir satranç uygulaması. Tam kurallarla oynanır; yerleşik minimax/alfa-beta motoruyla (Hardcore dahil) bota karşı mücadele edilir. Satranç saati, temalar, ses ve hamle analizi Türkçe arayüzde sunulur.
 
@@ -26,7 +26,7 @@ Gerekli dosyalar: `index.html`, `style.css`, `app.js`.
 1. `satranc/Satranc.apk` dosyasını telefona kopyalayın (USB, Bluetooth, e-posta vb.).
 2. Telefondaki dosya yöneticisinden dosyaya dokunun.
 3. "Bilinmeyen kaynaklardan kuruluma izin ver" sorusuna izin verin ve kurun.
-4. Ana ekranda **Satranç** simgesi (at) çıkar; dokunup oynayın. Tamamen çevrimdışıdır.
+4. Ana ekranda **OfflineBetterChess** simgesi (at) çıkar; dokunup oynayın. Tamamen çevrimdışıdır.
 
 Kaynak ve yeniden derleme: `android/` klasörü. `index.html`, `style.css` veya `app.js` değiştiğinde önce `node satranc/build-single.mjs` ile `tek-dosya.html` yenilenir. `build.sh` bu dosyayı `android/assets/index.html` olarak kopyalar ve `bash satranc/android/build.sh` yeni APK'yı üretir (JDK 17 ve Android SDK gerekir).
 
@@ -52,7 +52,7 @@ F-Droid'e başvuru için kaynak kodun herkese açık bir Git deposunda olması g
 (ör. GitHub). Depoda bulunan F-Droid dosyaları:
 
 - `LICENSE`: GPL-3.0 lisans metni
-- `fastlane/metadata/android/en-US/`: kısa ve uzun açıklama, 512 px ikon, telefon ekran görüntüleri, sürüm notları (`changelogs/3.txt`)
+- `fastlane/metadata/android/en-US/`: kısa ve uzun açıklama, 512 px ikon, telefon ekran görüntüleri, sürüm notları (`changelogs/4.txt`)
 - `fdroid/com.aiekipsatranc.app.yml`: fdroiddata deposuna eklenecek derleme tarifi
 - `android/build-fdroid.sh`: F-Droid derleme sunucusunun kullandığı Linux betiği (imzasız APK üretir)
 - `android/make-single.pl`: `tek-dosya.html` dosyasını kaynaktan üreten Perl betiği (F-Droid tarafında Node gerekmez)
