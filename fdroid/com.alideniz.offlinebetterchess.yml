@@ -14,7 +14,7 @@ Repo: https://github.com/antilish/OfflineBetterChess.git
 Builds:
   - versionName: '1.7'
     versionCode: 8
-    commit: d95320e11e39ed0c4795c4d1310421aa8bad7dd9
+    commit: bbbaebf7c2c4c777f753da9cf7ae2bf368cef2a0
     subdir: android
     prebuild: sdkmanager "platforms;android-34" "build-tools;34.0.0"
     build:
