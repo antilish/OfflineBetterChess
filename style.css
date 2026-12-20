@@ -354,7 +354,7 @@ input {
 }
 
 .app {
-  max-width: 1220px;
+  max-width: 1500px;
   margin: 0 auto;
   padding: 1.1rem 1rem 1.6rem;
   width: 100%;
@@ -673,6 +673,30 @@ body.has-bg .intro {
   background: var(--panel-2);
 }
 
+/* ---------- Tahta boyutu kaydırıcısı ---------- */
+.size-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.size-row input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.size-val {
+  flex: 0 0 3.2rem;
+  text-align: right;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- Arka plan fotoğrafı ---------- */
 .file-row {
   display: flex;
@@ -813,7 +837,7 @@ body.has-bg .intro {
 }
 
 .board {
-  width: min(100%, 92vw, 560px);
+  width: min(calc(560px * var(--board-pct, 100) / 100), 100%);
   max-width: 100%;
   aspect-ratio: 1;
   display: grid;
@@ -832,7 +856,7 @@ body.has-bg .intro {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: clamp(1.6rem, 7vw, 3.25rem);
+  font-size: var(--sq-font, clamp(1.6rem, 7vw, 3.25rem));
   cursor: pointer;
   min-width: 0;
   min-height: 0;
@@ -869,7 +893,7 @@ body.has-bg .intro {
 
 .sq .coord {
   position: absolute;
-  font-size: 0.64rem;
+  font-size: max(0.5rem, calc(var(--sq-font, 3rem) * 0.2));
   font-weight: 700;
   opacity: 0.85;
   pointer-events: none;
@@ -1239,10 +1263,6 @@ body[data-pieces="relief"] .piece.b {
     order: 1;
   }
 
-  .board {
-    width: min(100%, calc(100vw - 2rem));
-  }
-
   .move-list,
   .analysis-log {
     max-height: 140px;
@@ -1275,14 +1295,6 @@ body[data-pieces="relief"] .piece.b {
 
   .card {
     padding: 0.85rem;
-  }
-
-  .sq {
-    font-size: clamp(1.3rem, 9vw, 2.4rem);
-  }
-
-  .sq .coord {
-    font-size: 0.54rem;
   }
 
   .btn {

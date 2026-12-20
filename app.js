@@ -109,6 +109,7 @@
       uiTheme: "Uygulama teması",
       boardTheme: "Tahta teması",
       pieceStyle: "Taş takımı",
+      boardSize: "Tahta boyutu",
       bgPhoto: "Arka plan fotoğrafı",
       choosePhoto: "Fotoğraf seç",
       remove: "Kaldır",
@@ -238,6 +239,7 @@
       uiTheme: "App theme",
       boardTheme: "Board theme",
       pieceStyle: "Piece set",
+      boardSize: "Board size",
       bgPhoto: "Background photo",
       choosePhoto: "Choose photo",
       remove: "Remove",
@@ -393,6 +395,7 @@
 
   let pieceStyle = "classic";
   let boardTheme = "ocean";
+  let boardSizePct = 100;
   const UI_THEMES = ["gece", "gunduz", "okyanus", "orman", "gul", "kum", "lavanta", "buz", "komur"];
   const BOARD_THEMES = ["amber", "wood", "forest", "slate", "mint", "ocean", "rose", "sand", "midnight", "marble", "walnut"];
   let uiTheme = "okyanus";
@@ -1125,6 +1128,7 @@
       const p = JSON.parse(raw);
       if (p.pieceStyle && PIECE_SETS[p.pieceStyle]) pieceStyle = p.pieceStyle;
       if (p.boardTheme && BOARD_THEMES.includes(p.boardTheme)) boardTheme = p.boardTheme;
+      if (typeof p.boardSizePct === "number" && isFinite(p.boardSizePct)) boardSizePct = clampBoardSize(p.boardSizePct);
       if (p.uiTheme && UI_THEMES.includes(p.uiTheme)) uiTheme = p.uiTheme;
       if (typeof p.showCoords === "boolean") showCoords = p.showCoords;
       if (typeof p.soundEnabled === "boolean") soundEnabled = p.soundEnabled;
@@ -1142,6 +1146,7 @@
     const data = {
       pieceStyle,
       boardTheme,
+      boardSizePct,
       uiTheme,
       showCoords,
       soundEnabled,
@@ -1208,9 +1213,29 @@
     });
   }
 
+  function clampBoardSize(v) {
+    return Math.min(160, Math.max(50, Math.round(v / 5) * 5));
+  }
+
+  function fitBoardPieces() {
+    const w = boardEl.clientWidth;
+    if (!w) return;
+    boardEl.style.setProperty("--sq-font", ((w / 8) * 0.78) + "px");
+  }
+
+  function applyBoardSize() {
+    document.body.style.setProperty("--board-pct", String(boardSizePct));
+    const range = $("boardSize");
+    if (range) range.value = String(boardSizePct);
+    const label = $("boardSizeVal");
+    if (label) label.textContent = boardSizePct + "%";
+    fitBoardPieces();
+  }
+
   function applyPrefsToUI() {
     $("pieceStyle").value = pieceStyle;
     $("boardTheme").value = boardTheme;
+    applyBoardSize();
     $("uiTheme").value = uiTheme;
     $("showCoords").checked = showCoords;
     $("soundEnabled").checked = soundEnabled;
@@ -2046,6 +2071,16 @@
     document.body.dataset.theme = boardTheme;
     savePrefs();
   });
+  $("boardSize").addEventListener("input", () => {
+    boardSizePct = clampBoardSize(Number($("boardSize").value) || 100);
+    applyBoardSize();
+    savePrefs();
+  });
+  if (window.ResizeObserver) {
+    new ResizeObserver(fitBoardPieces).observe(boardEl);
+  } else {
+    window.addEventListener("resize", fitBoardPieces);
+  }
   $("uiTheme").addEventListener("change", () => {
     if (!UI_THEMES.includes($("uiTheme").value)) return;
     uiTheme = $("uiTheme").value;

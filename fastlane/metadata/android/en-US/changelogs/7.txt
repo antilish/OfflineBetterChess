@@ -1,0 +1,3 @@
+Sürüm 1.6:
+* Tahta boyutu ayarı: Görünüm kartındaki kaydırıcı ile tahta küçültülüp büyütülebilir
+* Taşlar ve koordinatlar tahta boyutuna göre ölçeklenir; seçim hatırlanır
