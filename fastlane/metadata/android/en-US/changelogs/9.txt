@@ -1,0 +1,8 @@
+* Yarım kalan maç kaydedilir; açılışta "Devam et" ile kaldığın yerden devam edersin.
+* Üç kez tekrar ve yetersiz materyal beraberesi eklendi.
+* Süre bittiğinde rakibin mat materyali yoksa sonuç beraberlik.
+* Maç sürerken "Yeni Oyun" için sayfa içinde onay sorulur.
+* "Pes et" ve "Beraberlik teklif et" düğmeleri eklendi.
+* En iyi hamle gizli; "İpucu" düğmesine basınca görünür.
+* Alta sayfa çubuğu: Oyun ve Ayarlar (2. sayfa).
+* Yeni "Şampiyon" taş takımı ve genişletilmiş hamle kalitesi.

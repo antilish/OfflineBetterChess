@@ -10,8 +10,12 @@ geçerlidir: rok, geçerken alma, piyon terfisi, şah, mat ve pat.
 * Dört zorluk seviyesi: Kolay, Orta, Zor ve Hardcore
 * Satranç saati: sınırsız, 3+0, 3+2, 5+0, 10+0, 15+10 ve 20+0
 * "Maçı Başlat" düğmesi: saat ve oyun onunla başlar
-* Geri al, hamle listesi, yeni oyun ve oyun sonu analizi
-* 9 uygulama teması, 11 tahta teması, 8 taş takımı ve tahta boyutu kaydırıcısı
+* Geri al, hamle listesi, yeni oyun, pes et ve beraberlik teklifi
+* Yarım kalan maç kaydedilir; açılışta "Devam et" ile devam edersiniz
+* Üç kez tekrar, yetersiz materyal ve süre bitişi beraberlik kuralı
+* En iyi hamle "İpucu" düğmesiyle gösterilir
+* 9 uygulama teması, 11 tahta teması, 9 taş takımı (Şampiyon dahil) ve tahta boyutu kaydırıcısı
+* Alt sayfa çubuğu: Oyun ve Ayarlar
 * Arka plana kendi fotoğrafınızı koyabilirsiniz
 * Taşlar hedef kareye kayarak gider; alınan taş söner
 * İnce tık sesleri (Web Audio)

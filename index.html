@@ -27,6 +27,7 @@
       </div>
       <p class="intro-credit" data-i18n="credit">Ali Deniz tarafından yapıldı</p>
       <button type="button" id="btnStart" class="btn primary intro-start" data-i18n="start">Başla</button>
+      <button type="button" id="btnResume" class="btn intro-start intro-resume" data-i18n="resume" hidden>Devam et</button>
     </div>
   </div>
 
@@ -39,7 +40,7 @@
       <p id="headerGreeting" class="greeting" hidden></p>
     </header>
 
-    <main class="main">
+    <main id="pageGame" class="main">
       <aside class="panel panel-left">
         <section class="card">
           <h2 data-i18n="newGame">Yeni Oyun</h2>
@@ -78,6 +79,10 @@
             <button type="button" id="btnNew" class="btn" data-i18n="newGameBtn">Yeni Oyun</button>
             <button type="button" id="btnUndo" class="btn" data-i18n="undo">Geri Al</button>
           </div>
+          <div class="btn-row btn-row-gap">
+            <button type="button" id="btnResign" class="btn" data-i18n="resign">Pes et</button>
+            <button type="button" id="btnOfferDraw" class="btn" data-i18n="offerDraw">Beraberlik teklif et</button>
+          </div>
         </section>
 
         <section class="card">
@@ -98,6 +103,7 @@
           <h2 data-i18n="statusTitle">Durum</h2>
           <p id="statusText" class="status" data-i18n="statusWhiteToMove">Beyazın sırası</p>
           <p id="thinkingText" class="thinking" data-i18n="botThinking" hidden>Bot düşünüyor…</p>
+          <p id="noticeText" class="thinking" role="status" hidden></p>
           <div class="captured">
             <div>
               <span class="cap-label" data-i18n="capturedWhite">Beyaz aldı</span>
@@ -110,6 +116,47 @@
           </div>
         </section>
 
+        <section class="card">
+          <h2 data-i18n="moveListTitle">Hamle Listesi</h2>
+          <ol id="moveList" class="move-list"></ol>
+        </section>
+      </aside>
+
+      <section class="board-wrap">
+        <div id="board" class="board" data-i18n-aria="boardLabel" aria-label="Satranç tahtası"></div>
+        <div id="promotionModal" class="modal" hidden>
+          <div class="modal-box">
+            <h3 data-i18n="promotion">Terfi</h3>
+            <p data-i18n="choosePiece">Taşınızı seçin:</p>
+            <div class="promo-choices" id="promoChoices"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel panel-right">
+        <section class="card">
+          <h2 data-i18n="analysisTitle">Analiz</h2>
+          <p id="evalText" class="eval" data-i18n="evalDash">Değerlendirme: —</p>
+          <div class="btn-row hint-row">
+            <button type="button" id="btnHint" class="btn" data-i18n="hint">İpucu</button>
+          </div>
+          <p id="bestMoveText" class="hint" hidden>En iyi hamle: —</p>
+          <div id="moveQuality" class="quality" data-i18n="lastMoveDash">Son hamle: —</div>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="moveNotes">Hamle Notları</h2>
+          <ul id="analysisLog" class="analysis-log"></ul>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="endReportTitle">Oyun Sonu Raporu</h2>
+          <div id="endReport" class="end-report" data-i18n="gameContinues">Oyun devam ediyor.</div>
+        </section>
+      </aside>
+    </main>
+
+    <section id="pageSettings" class="settings-page" hidden>
         <section class="card">
           <h2 data-i18n="appearance">Görünüm</h2>
           <label class="field">
@@ -160,6 +207,7 @@
               <option value="tile" data-i18n="pieces_tile">Kutu</option>
               <option value="letter" data-i18n="pieces_letter">Harf</option>
               <option value="relief" data-i18n="pieces_relief">Kabartma</option>
+              <option value="neo" data-i18n="pieces_neo">Şampiyon</option>
             </select>
           </label>
           <label class="field">
@@ -192,48 +240,34 @@
             <button type="button" id="btnFlip" class="btn" data-i18n="flipBoard">Tahtayı çevir</button>
           </div>
         </section>
-
-        <section class="card">
-          <h2 data-i18n="moveListTitle">Hamle Listesi</h2>
-          <ol id="moveList" class="move-list"></ol>
-        </section>
-      </aside>
-
-      <section class="board-wrap">
-        <div id="board" class="board" data-i18n-aria="boardLabel" aria-label="Satranç tahtası"></div>
-        <div id="promotionModal" class="modal" hidden>
-          <div class="modal-box">
-            <h3 data-i18n="promotion">Terfi</h3>
-            <p data-i18n="choosePiece">Taşınızı seçin:</p>
-            <div class="promo-choices" id="promoChoices"></div>
-          </div>
-        </div>
-      </section>
-
-      <aside class="panel panel-right">
-        <section class="card">
-          <h2 data-i18n="analysisTitle">Analiz</h2>
-          <p id="evalText" class="eval" data-i18n="evalDash">Değerlendirme: —</p>
-          <p id="bestMoveText" class="hint" data-i18n="bestMoveDash">En iyi hamle: —</p>
-          <div id="moveQuality" class="quality" data-i18n="lastMoveDash">Son hamle: —</div>
-        </section>
-
-        <section class="card">
-          <h2 data-i18n="moveNotes">Hamle Notları</h2>
-          <ul id="analysisLog" class="analysis-log"></ul>
-        </section>
-
-        <section class="card">
-          <h2 data-i18n="endReportTitle">Oyun Sonu Raporu</h2>
-          <div id="endReport" class="end-report" data-i18n="gameContinues">Oyun devam ediyor.</div>
-        </section>
-      </aside>
-    </main>
+    </section>
 
     <footer class="footer">
       <span data-i18n="footer">İnternetsiz çalışır · tıkla-oyna veya sürükle-bırak</span>
     </footer>
   </div>
-  <script src="app.js"></script>
+
+  <nav class="tabbar" role="tablist" aria-label="Sayfalar" data-i18n-aria="tabBarLabel">
+    <button type="button" id="tabGame" class="tab active" role="tab" aria-selected="true" aria-controls="pageGame">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5.5" y="5.5" width="6" height="6"/><rect x="12.5" y="12.5" width="6" height="6"/></svg>
+      <span data-i18n="tabGame">Oyun</span>
+    </button>
+    <button type="button" id="tabSettings" class="tab" role="tab" aria-selected="false" aria-controls="pageSettings">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><circle cx="9" cy="8" r="2.4" fill="currentColor" stroke="none"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="15" cy="16" r="2.4" fill="currentColor" stroke="none"/></svg>
+      <span data-i18n="tabSettings">Ayarlar</span>
+    </button>
+  </nav>
+
+  <div id="confirmModal" class="modal modal-fixed" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+    <div class="modal-box confirm-box">
+      <h3 id="confirmTitle">Yeni oyun başlatılsın mı?</h3>
+      <p id="confirmText">Devam eden maç kaybolacak.</p>
+      <div class="confirm-actions">
+        <button type="button" id="confirmCancel" class="btn" data-i18n="cancel">Vazgeç</button>
+        <button type="button" id="confirmOk" class="btn primary" data-i18n="newGameBtn">Yeni Oyun</button>
+      </div>
+    </div>
+  </div>
+<script src="app.js"></script>
 </body>
 </html>

@@ -32,14 +32,15 @@ Kaynak ve yeniden derleme: `android/` klasörü. `index.html`, `style.css` veya 
 
 ## Ne yapar?
 
-- **Kurallar:** Yasal hamleler, rok, geçerken alma, piyon terfisi, şah / mat / pat, 50 hamle kuralı
-- **Kontroller:** Tıkla-oyna veya sürükle-bırak, hamle listesi, geri al, yeni oyun, **Maçı Başlat** (saat ve oyun bu düğmeyle başlar)
+- **Kurallar:** Yasal hamleler, rok, geçerken alma, piyon terfisi, şah / mat / pat, 50 hamle kuralı, üç kez tekrar ve yetersiz materyal beraberesi
+- **Kontroller:** Tıkla-oyna veya sürükle-bırak, hamle listesi, geri al, yeni oyun (maç sürerken sayfa içi onay), **Pes et**, **Beraberlik teklif et**, **Maçı Başlat** (saat ve oyun bu düğmeyle başlar)
+- **Kayıtlı oyun:** Yarım kalan maç cihazda saklanır; açılışta **Devam et** ile tahta, sıra, rok, en passant, süreler, hamle listesi ve geri alma geçmişi geri gelir
 - **Bot:** Kolay / orta / zor / **Hardcore** (derin arama + quiescence; “Bot düşünüyor…” ile UI donmaz)
-- **Saat:** 3+0, 3+2, 5+0, 10+0, 15+10, 20+0 veya sınırsız; süre bitince kayıp
-- **Özelleştirme:** 9 uygulama teması (varsayılan Okyanus; Gece, Gündüz, Okyanus, Orman, Gül, Kum, Lavanta, Buz, Kömür), 8 taş takımı (Klasik, Dolgun, Kontur, Rozet, Minimal, Kutu, Harf, Kabartma), 11 tahta teması, tahta boyutu kaydırıcısı (%50–%160), arka plan fotoğrafı, koordinatlar, tahtayı çevir, Web Audio tık sesleri; tercihler `localStorage` ile hatırlanır
-- **Giriş ekranı:** Açılışta sade bir karşılama ekranı; “Ali Deniz tarafından yapıldı” yazısı burada yer alır. İlk açılışta dil (Türkçe / English) ve isim sorulur; sonraki girişlerde üstte “Hoş geldiniz, isim” yazar
-- **Analiz:** Değerlendirme, en iyi hamle, kalite sınıflaması, oyun sonu raporu
-- **Arayüz:** Türkçe ve İngilizce (Görünüm kartından değiştirilebilir), mobil uyumlu
+- **Saat:** 3+0, 3+2, 5+0, 10+0, 15+10, 20+0 veya sınırsız; süre bitince kayıp (süresi bitenin rakibinde mat etme materyali yoksa sonuç beraberlik)
+- **Özelleştirme:** 9 uygulama teması (varsayılan Okyanus; Gece, Gündüz, Okyanus, Orman, Gül, Kum, Lavanta, Buz, Kömür), 9 taş takımı (Klasik, Dolgun, Kontur, Rozet, Minimal, Kutu, Harf, Kabartma, Şampiyon), 11 tahta teması, tahta boyutu kaydırıcısı (%50–%160), arka plan fotoğrafı, koordinatlar, tahtayı çevir, Web Audio tık sesleri; tercihler `localStorage` ile hatırlanır
+- **Giriş ekranı:** Açılışta sade bir karşılama ekranı; “Ali Deniz tarafından yapıldı” yazısı burada yer alır. İlk açılışta dil (Türkçe / English) ve isim sorulur; sonraki girişlerde üstte “Hoş geldiniz, isim” yazar. Yarım kalan maç varsa **Devam et** düğmesi görünür
+- **Analiz:** Değerlendirme, kalite sınıflaması, oyun sonu raporu; en iyi hamle gizlidir, **İpucu** düğmesine basınca gösterilir
+- **Arayüz:** Türkçe ve İngilizce, mobil uyumlu; alttaki sayfa çubuğuyla **Oyun** ve **Ayarlar** sayfaları arasında geçilir (dil, temalar, tahta boyutu, fotoğraf, koordinat, ses ve tahtayı çevir Ayarlar sayfasındadır)
 
 ## Lisans
 
@@ -52,7 +53,7 @@ F-Droid'e başvuru için kaynak kodun herkese açık bir Git deposunda olması g
 (ör. GitHub). Depoda bulunan F-Droid dosyaları:
 
 - `LICENSE`: GPL-3.0 lisans metni
-- `fastlane/metadata/android/en-US/`: kısa ve uzun açıklama, 512 px ikon, telefon ekran görüntüleri, sürüm notları (`changelogs/7.txt`)
+- `fastlane/metadata/android/en-US/`: kısa ve uzun açıklama, 512 px ikon, telefon ekran görüntüleri, sürüm notları (`changelogs/9.txt`)
 - `fdroid/com.alideniz.offlinebetterchess.yml`: fdroiddata deposuna eklenecek derleme tarifi
 - `android/build-fdroid.sh`: F-Droid derleme sunucusunun kullandığı Linux betiği (imzasız APK üretir)
 - `android/make-single.pl`: `tek-dosya.html` dosyasını kaynaktan üreten Perl betiği (F-Droid tarafında Node gerekmez)
@@ -81,7 +82,18 @@ Paket adı: `com.alideniz.offlinebetterchess`
 | Zor       | Derinlik 3                    | Daha uzun düşünme, en iyi hamleye yakın       |
 | Hardcore  | İteratif 4–5 + quiescence     | Belirgin şekilde daha güçlü; ~3–8 sn (≤10 sn) |
 
-## Bu güncellemede eklenenler (özet)
+## Sürüm 1.8'de eklenenler (özet)
+
+- Yarım kalan maç otomatik kaydedilir; açılışta **Devam et** düğmesiyle tahta, sıra, rok, en passant, süreler, hamle listesi ve geri alma geçmişi geri yüklenir
+- Üç kez tekrar ve yetersiz materyal beraberesi eklendi; süre bittiğinde rakibin mat etme materyali yoksa sonuç beraberlik olur
+- Maç sürerken **Yeni Oyun**'a basılınca sayfa içinde onay penceresi açılır
+- **Pes et** ve **Beraberlik teklif et** düğmeleri eklendi (bot, gerideyse ya da oyun uzun ve dengeliyse teklifi kabul eder)
+- En iyi hamle önerisi gizlendi; yalnızca **İpucu** düğmesine basınca görünür
+- Alta sayfa değiştirme çubuğu eklendi: **Oyun** ve **Ayarlar** (2. sayfa); görünüm ayarları Ayarlar sayfasına taşındı
+- 9. taş takımı **Şampiyon** (düz dolgulu SVG taşlar) ve genişletilmiş hamle kalitesi (En iyi, Çok iyi, İyi, Normal, Eksik, Hata, Büyük hata)
+- Yeni yazılar Türkçe ve İngilizce
+
+## Sürüm 1.7'de eklenenler (özet)
 
 - Uygulama adı her yerde **OfflineBetterChess**: paket adı `com.alideniz.offlinebetterchess`, APK adı `OfflineBetterChess.apk`, depo adı `OfflineBetterChess`
 - Tahta boyutu ayarı: Görünüm kartındaki kaydırıcı ile tahta küçültülüp büyütülebilir; taşlar ve koordinatlar tahtayla birlikte ölçeklenir, seçim hatırlanır
@@ -105,7 +117,8 @@ Paket adı: `com.alideniz.offlinebetterchess`
 
 - Hardcore bile turnuva motoru (Stockfish vb.) değildir.
 - Analiz hızlı sezgisel değerlendirmeye dayanır.
-- Üçlü tekrar / yetersiz malzeme beraberesi basitleştirilmiştir.
+- Beraberlik teklifini bot kendi konum değerlendirmesine göre kabul veya reddeder.
+- Kayıtlı oyun cihazda tek oyun olarak tutulur (`localStorage`).
 - Çevrimdışı tek cihaz içindir; çevrimiçi çok oyunculu yok.
 
 ## Test notları

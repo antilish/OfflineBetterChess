@@ -356,7 +356,7 @@ input {
 .app {
   max-width: 1500px;
   margin: 0 auto;
-  padding: 1.1rem 1rem 1.6rem;
+  padding: 1.1rem 1rem calc(1.6rem + 74px + env(safe-area-inset-bottom, 0px));
   width: 100%;
 }
 
@@ -494,6 +494,14 @@ body.has-bg .intro {
   width: 100%;
   flex: none;
   min-height: 48px;
+}
+
+.intro-resume {
+  margin-top: 0.6rem;
+}
+
+.intro-resume[hidden] {
+  display: none;
 }
 
 /* ---------- Üst başlık ---------- */
@@ -802,6 +810,16 @@ body.has-bg .intro {
   font-size: 1.12rem;
   letter-spacing: 0.05em;
   color: var(--text);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.05rem 0.15rem;
+}
+
+.cap-pieces .piece {
+  width: 1.2em;
+  height: 1.2em;
+  cursor: default;
 }
 
 /* ---------- Hamle listesi ---------- */
@@ -822,8 +840,11 @@ body.has-bg .intro {
 
 .move-list li.bad { color: var(--bad); }
 .move-list li.good { color: var(--good); }
+.move-list li.great { color: var(--good); }
 .move-list li.brilliant { color: var(--good); font-weight: 600; }
-.move-list li.mistake { color: var(--danger); }
+.move-list li.inaccuracy { color: var(--ok); }
+.move-list li.mistake { color: var(--bad); }
+.move-list li.blunder { color: var(--danger); }
 
 /* ---------- Tahta ---------- */
 .board-wrap {
@@ -1093,6 +1114,38 @@ body[data-pieces="relief"] .piece.b {
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.22), 0 3px 4px rgba(0, 0, 0, 0.35);
 }
 
+/* 9) Şampiyon: düz dolgulu SVG taşlar */
+body[data-pieces="neo"] .piece {
+  width: 100%;
+  height: 100%;
+  -webkit-text-stroke: 0;
+}
+
+body[data-pieces="neo"] .piece svg {
+  width: 84%;
+  height: 84%;
+  display: block;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35));
+}
+
+body[data-pieces="neo"] .piece.w svg {
+  fill: #f6f6f6;
+  stroke: #2a2a2a;
+  color: #4a4a4a;
+}
+
+body[data-pieces="neo"] .piece.b svg {
+  fill: #4c4e50;
+  stroke: #c9cbcd;
+  color: #e6e8ea;
+}
+
+body[data-pieces="neo"] .piece .det { fill: currentColor; stroke: none; }
+body[data-pieces="neo"] .piece .det-line { fill: none; }
+
 /* Yasal hamle işaretleri */
 .dot {
   position: absolute;
@@ -1121,6 +1174,41 @@ body[data-pieces="relief"] .piece.b {
   border-color: rgba(255, 255, 255, 0.42);
 }
 
+/* Hamle işareti: son hamlenin karesinde küçük rozet */
+.sq .badge {
+  position: absolute;
+  top: 2%;
+  right: 2%;
+  width: 1.9em;
+  height: 1.9em;
+  font-size: max(0.58rem, calc(var(--sq-font, 3rem) * 0.3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--font);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  pointer-events: none;
+  z-index: 3;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  animation: badgePop 0.22s ease-out;
+}
+
+.sq .badge.brilliant { background: #17b8a6; }
+.sq .badge.great { background: #2f95d0; }
+.sq .badge.good { background: #4a9e5c; }
+.sq .badge.inaccuracy { background: #e3a81b; color: #221a06; }
+.sq .badge.mistake { background: #e2803a; }
+.sq .badge.blunder { background: #d0453f; }
+
+@keyframes badgePop {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 /* ---------- Analiz ---------- */
 .eval {
   margin: 0 0 0.4rem;
@@ -1144,10 +1232,13 @@ body[data-pieces="relief"] .piece.b {
 }
 
 .quality.good { border-left-color: var(--good); }
+.quality.great { border-left-color: var(--good); }
 .quality.brilliant { border-left-color: var(--good); }
 .quality.ok { border-left-color: var(--ok); }
+.quality.inaccuracy { border-left-color: var(--ok); }
 .quality.bad { border-left-color: var(--bad); }
-.quality.mistake { border-left-color: var(--danger); }
+.quality.mistake { border-left-color: var(--bad); }
+.quality.blunder { border-left-color: var(--danger); }
 
 .analysis-log {
   margin: 0;
@@ -1208,6 +1299,30 @@ body[data-pieces="relief"] .piece.b {
   font-size: 0.88rem;
 }
 
+.modal-fixed {
+  position: fixed;
+  z-index: 200;
+  border-radius: 0;
+}
+
+.confirm-box {
+  width: min(92vw, 380px);
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.confirm-actions .btn {
+  flex: 1;
+}
+
+.hint-row {
+  margin-bottom: 0.55rem;
+}
+
 .promo-choices {
   display: flex;
   gap: 0.5rem;
@@ -1237,6 +1352,62 @@ body[data-pieces="relief"] .piece.b {
 .promo-choices button .piece {
   pointer-events: none;
   cursor: pointer;
+}
+
+/* ---------- Alt sayfa çubuğu ---------- */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.5rem calc(0.3rem + env(safe-area-inset-bottom, 0px));
+  background: var(--panel);
+  border-top: 1px solid var(--panel-border);
+  box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.22);
+}
+
+.tab {
+  flex: 1 1 0;
+  max-width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 50px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tab svg {
+  display: block;
+}
+
+.tab.active {
+  color: var(--accent);
+  background: var(--hover);
+}
+
+/* ---------- Sayfa: Ayarlar ---------- */
+.main[hidden],
+.settings-page[hidden] {
+  display: none;
+}
+
+.settings-page {
+  max-width: 620px;
+  margin: 0 auto;
+  width: 100%;
 }
 
 /* ---------- Alt bilgi ---------- */
@@ -1282,7 +1453,7 @@ body[data-pieces="relief"] .piece.b {
 
 @media (max-width: 480px) {
   .app {
-    padding: 0.75rem 0.5rem 1.25rem;
+    padding: 0.75rem 0.5rem calc(1.25rem + 74px + env(safe-area-inset-bottom, 0px));
   }
 
   .header {
