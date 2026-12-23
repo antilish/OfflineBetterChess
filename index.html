@@ -122,16 +122,48 @@
         </section>
       </aside>
 
-      <section class="board-wrap">
-        <div id="board" class="board" data-i18n-aria="boardLabel" aria-label="Satranç tahtası"></div>
-        <div id="promotionModal" class="modal" hidden>
-          <div class="modal-box">
-            <h3 data-i18n="promotion">Terfi</h3>
-            <p data-i18n="choosePiece">Taşınızı seçin:</p>
-            <div class="promo-choices" id="promoChoices"></div>
+      <div class="board-col">
+        <section class="board-wrap">
+          <div id="board" class="board" data-i18n-aria="boardLabel" aria-label="Satranç tahtası"></div>
+          <div id="pieceAnimLayer" class="piece-anim-layer" aria-hidden="true"></div>
+          <div id="promotionModal" class="modal" hidden>
+            <div class="modal-box">
+              <h3 data-i18n="promotion">Terfi</h3>
+              <p data-i18n="choosePiece">Taşınızı seçin:</p>
+              <div class="promo-choices" id="promoChoices"></div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+        <section id="coachPanel" class="coach" aria-live="polite" hidden>
+          <div class="coach-avatar" id="coachAvatar">
+            <img id="coachAvatarImg" alt="" hidden>
+            <span id="coachFallback" class="coach-fallback" hidden>D</span>
+          </div>
+          <div class="coach-body">
+            <div id="coachName" class="coach-name"></div>
+            <div id="coachBubble" class="coach-bubble" hidden></div>
+            <div id="coachActions" class="coach-actions" hidden>
+              <button type="button" id="coachUndoBtn" class="btn primary" data-i18n="undo">Geri Al</button>
+            </div>
+          </div>
+        </section>
+        <section id="matchBar" class="match-bar" aria-live="polite">
+          <div class="match-info">
+            <span id="matchStatus" class="match-status"></span>
+            <span id="matchClock" class="match-clock" hidden></span>
+          </div>
+          <div class="match-bar-buttons">
+            <button type="button" id="btnPrev" class="btn" data-i18n="prevMove">Önceki</button>
+            <button type="button" id="btnNext" class="btn" data-i18n="nextMove">Sonraki</button>
+            <button type="button" id="btnUndoBar" class="btn" data-i18n="undo">Geri Al</button>
+            <button type="button" id="btnHintBar" class="btn" data-i18n="hint">İpucu</button>
+            <button type="button" id="btnNewBar" class="btn" data-i18n="newGameBtn">Yeni Oyun</button>
+            <button type="button" id="btnResignBar" class="btn" data-i18n="resign">Pes et</button>
+            <button type="button" id="btnScreenBar" class="btn">Küçük ekran</button>
+            <button type="button" id="btnMenuBar" class="btn" data-i18n="tabSettings">Ayarlar</button>
+          </div>
+        </section>
+      </div>
 
       <aside class="panel panel-right">
         <section class="card">
@@ -158,6 +190,31 @@
 
     <section id="pageSettings" class="settings-page" hidden>
         <section class="card">
+          <h2 data-i18n="coachSection">Eğitmen</h2>
+          <div class="toggle-row">
+            <label class="toggle">
+              <input type="checkbox" id="coachMode" checked>
+              <span data-i18n="coachMode">Eğitmen Modu</span>
+            </label>
+          </div>
+          <p class="coach-hint-text" data-i18n="coachModeHint">Açıkken eğitmen tahtanın yanında tavsiye verir.</p>
+        </section>
+        <section class="card" style="margin-top: 0.85rem;">
+          <h2 data-i18n="matchSection">Maç Görünümü</h2>
+          <div class="toggle-row">
+            <label class="toggle">
+              <input type="checkbox" id="matchFullscreen" checked>
+              <span data-i18n="matchFullscreen">Maçta tam ekran</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="undoSuggest" checked>
+              <span data-i18n="undoSuggest">Geri alma önerisi</span>
+            </label>
+          </div>
+          <p class="coach-hint-text" data-i18n="matchFullscreenHint">Açıkken maç sırasında yalnız tahta, Deniz ve maç çubuğu görünür.</p>
+          <p class="coach-hint-text" data-i18n="undoSuggestHint">Yalnız vezir, kale, at veya fil kaybında ve patta geri alma önerilir.</p>
+        </section>
+        <section class="card" style="margin-top: 0.85rem;">
           <h2 data-i18n="appearance">Görünüm</h2>
           <label class="field">
             <span data-i18n="language">Dil</span>
@@ -268,6 +325,6 @@
       </div>
     </div>
   </div>
-<script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

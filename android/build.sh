@@ -21,6 +21,7 @@ cd "$HERE"
 # Uygulamanın içine gömülecek tek dosyalık sürüm
 mkdir -p assets
 cp ../tek-dosya.html assets/index.html
+if [ -f ../deniz.png ]; then cp ../deniz.png assets/deniz.png; fi
 
 rm -rf build
 mkdir -p build/classes build/dex build/gen

@@ -1,0 +1,6 @@
+* Eğitmen Modu: Deniz tahtanın üstünde konuşur; över, uyarır, laf sokar.
+* Maçta tam ekran görünüm; düğmeyle açılıp kapanır.
+* Maç çubuğu: önceki/sonraki hamleye bakma, geri al, ipucu, yeni oyun, pes et.
+* Geri alma önerisi yalnız vezir, kale, at veya fil kaybında ve patta sorulur; ayarlardan kapatılabilir.
+* Piyon için "açıkta kalıyor" uyarısı kaldırıldı.
+* Taş animasyonları ve performans iyileştirmeleri.

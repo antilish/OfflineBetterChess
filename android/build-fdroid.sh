@@ -38,6 +38,7 @@ echo "Platform: $ANDROID_JAR"
 perl "$HERE/make-single.pl" "$HERE/.."
 mkdir -p assets
 cp ../tek-dosya.html assets/index.html
+if [ -f ../deniz.png ]; then cp ../deniz.png assets/deniz.png; fi
 
 rm -rf build
 mkdir -p build/classes build/dex build/gen

@@ -53,7 +53,7 @@ F-Droid'e başvuru için kaynak kodun herkese açık bir Git deposunda olması g
 (ör. GitHub). Depoda bulunan F-Droid dosyaları:
 
 - `LICENSE`: GPL-3.0 lisans metni
-- `fastlane/metadata/android/en-US/`: kısa ve uzun açıklama, 512 px ikon, telefon ekran görüntüleri, sürüm notları (`changelogs/9.txt`)
+- `fastlane/metadata/android/en-US/`: kısa ve uzun açıklama, 512 px ikon, telefon ekran görüntüleri, sürüm notları (`changelogs/14.txt`)
 - `fdroid/com.alideniz.offlinebetterchess.yml`: fdroiddata deposuna eklenecek derleme tarifi
 - `android/build-fdroid.sh`: F-Droid derleme sunucusunun kullandığı Linux betiği (imzasız APK üretir)
 - `android/make-single.pl`: `tek-dosya.html` dosyasını kaynaktan üreten Perl betiği (F-Droid tarafında Node gerekmez)
@@ -81,6 +81,19 @@ Paket adı: `com.alideniz.offlinebetterchess`
 | Orta      | Derinlik 2                    | Orta düşünme, hafif sapma                     |
 | Zor       | Derinlik 3                    | Daha uzun düşünme, en iyi hamleye yakın       |
 | Hardcore  | İteratif 4–5 + quiescence     | Belirgin şekilde daha güçlü; ~3–8 sn (≤10 sn) |
+
+## Sürüm 2.3'te eklenenler (özet)
+
+- **Eğitmen Modu**: Deniz (oyunun yapımcısı) tahtanın üstünde konuşur; selamlar, iyi hamleyi över, hatalarda yorum yapar, laf sokar, oyun sonunda tebrik eder veya rövanş ister
+- Deniz'in avatarı `deniz.png`; dosya yüklenemezse gömülü kopya, o da olmazsa baş harf gösterilir
+- Eğitmen listesi `COACHES` dizisinde; yeni eğitmen eklemek için yeni kayıt eklenir
+- **Tam ekran maç görünümü**: maç başlayınca yalnız Deniz, tahta ve maç çubuğu görünür; Ayarlar > Maç Görünümü'nden veya maç çubuğundaki "Küçük ekran / Tam ekran" düğmesiyle açılıp kapanır
+- **Maç çubuğu**: önceki/sonraki hamleye bakma, geri al, ipucu, yeni oyun, pes et, ekran ve ayarlar düğmeleri
+- **Geri alma önerisi** yalnız vezir, kale, at veya fil kaybında ve patta sorulur; Ayarlar > Maç Görünümü'nden kapatılabilir
+- Açıkta kalma uyarısı yalnız at, fil, kale ve vezir için verilir; piyon için verilmez
+- Deniz her hamlede farklı bir replik kullanır (iyi hamle, bot hamlesi, hata, geri alma)
+- Taş animasyonu ayrı bir katmanda çalışır; rokta kale de kayar, alınan taş söner
+- Performans: şah kontrolü tahta çiziminde bir kez yapılır, hamle değerlendirmesi hafifletildi, saat saniye değişince güncellenir
 
 ## Sürüm 1.8'de eklenenler (özet)
 

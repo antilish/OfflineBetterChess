@@ -17,6 +17,10 @@ geçerlidir: rok, geçerken alma, piyon terfisi, şah, mat ve pat.
 * 9 uygulama teması, 11 tahta teması, 9 taş takımı (Şampiyon dahil) ve tahta boyutu kaydırıcısı
 * Alt sayfa çubuğu: Oyun ve Ayarlar
 * Arka plana kendi fotoğrafınızı koyabilirsiniz
+* Eğitmen Modu: Deniz oyun sırasında yorum yapar, iyi hamleyi över, laf sokar
+* Tam ekran maç görünümü; açılıp kapanabilir (maç çubuğu ve Ayarlar)
+* Maç çubuğunda önceki/sonraki hamleye bakma, geri al, ipucu, yeni oyun, pes et
+* Geri alma önerisi yalnız vezir, kale, at veya fil kaybında ve patta sorulur; kapatılabilir
 * Taşlar hedef kareye kayarak gider; alınan taş söner
 * İnce tık sesleri (Web Audio)
 
