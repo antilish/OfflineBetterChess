@@ -26,7 +26,7 @@ Gerekli dosyalar: `index.html`, `style.css`, `app.js`.
 1. `OfflineBetterChess.apk` dosyasını telefona kopyalayın (USB, Bluetooth, e-posta vb.).
 2. Telefondaki dosya yöneticisinden dosyaya dokunun.
 3. "Bilinmeyen kaynaklardan kuruluma izin ver" sorusuna izin verin ve kurun.
-4. Ana ekranda **OfflineBetterChess** simgesi (at) çıkar; dokunup oynayın. Tamamen çevrimdışıdır.
+4. Ana ekranda **OfflineBetterChess** simgesi (vezir) çıkar; dokunup oynayın. Tamamen çevrimdışıdır.
 
 Kaynak ve yeniden derleme: `android/` klasörü. `index.html`, `style.css` veya `app.js` değiştiğinde önce `node satranc/build-single.mjs` ile `tek-dosya.html` yenilenir. `build.sh` bu dosyayı `android/assets/index.html` olarak kopyalar ve `bash satranc/android/build.sh` yeni APK'yı üretir (JDK 17 ve Android SDK gerekir).
 
@@ -36,7 +36,7 @@ Kaynak ve yeniden derleme: `android/` klasörü. `index.html`, `style.css` veya 
 - **Kontroller:** Tıkla-oyna veya sürükle-bırak, hamle listesi, geri al, yeni oyun (maç sürerken sayfa içi onay), **Pes et**, **Beraberlik teklif et**, **Maçı Başlat** (saat ve oyun bu düğmeyle başlar)
 - **Kayıtlı oyun:** Yarım kalan maç cihazda saklanır; açılışta **Devam et** ile tahta, sıra, rok, en passant, süreler, hamle listesi ve geri alma geçmişi geri gelir
 - **Bot:** Kolay / orta / zor / **Hardcore** (derin arama + quiescence; “Bot düşünüyor…” ile UI donmaz)
-- **Saat:** 3+0, 3+2, 5+0, 10+0, 15+10, 20+0 veya sınırsız; süre bitince kayıp (süresi bitenin rakibinde mat etme materyali yoksa sonuç beraberlik)
+- **Saat:** 1+0, 2+1, 3+0, 3+2, 5+0, 5+3, 10+0, 15+10, 20+0 veya sınırsız; süre bitince kayıp (süresi bitenin rakibinde mat etme materyali yoksa sonuç beraberlik)
 - **Özelleştirme:** 9 uygulama teması (varsayılan Okyanus; Gece, Gündüz, Okyanus, Orman, Gül, Kum, Lavanta, Buz, Kömür), 9 taş takımı (Klasik, Dolgun, Kontur, Rozet, Minimal, Kutu, Harf, Kabartma, Şampiyon), 11 tahta teması, tahta boyutu kaydırıcısı (%50–%160), arka plan fotoğrafı, koordinatlar, tahtayı çevir, Web Audio tık sesleri; tercihler `localStorage` ile hatırlanır
 - **Giriş ekranı:** Açılışta sade bir karşılama ekranı; “Ali Deniz tarafından yapıldı” yazısı burada yer alır. İlk açılışta dil (Türkçe / English) ve isim sorulur; sonraki girişlerde üstte “Hoş geldiniz, isim” yazar. Yarım kalan maç varsa **Devam et** düğmesi görünür
 - **Analiz:** Değerlendirme, kalite sınıflaması, oyun sonu raporu; en iyi hamle gizlidir, **İpucu** düğmesine basınca gösterilir
@@ -53,7 +53,7 @@ F-Droid'e başvuru için kaynak kodun herkese açık bir Git deposunda olması g
 (ör. GitHub). Depoda bulunan F-Droid dosyaları:
 
 - `LICENSE`: GPL-3.0 lisans metni
-- `fastlane/metadata/android/en-US/`: kısa ve uzun açıklama, 512 px ikon, telefon ekran görüntüleri, sürüm notları (`changelogs/14.txt`)
+- `fastlane/metadata/android/en-US/`: kısa ve uzun açıklama, 512 px ikon, telefon ekran görüntüleri, sürüm notları (`changelogs/15.txt`)
 - `fdroid/com.alideniz.offlinebetterchess.yml`: fdroiddata deposuna eklenecek derleme tarifi
 - `android/build-fdroid.sh`: F-Droid derleme sunucusunun kullandığı Linux betiği (imzasız APK üretir)
 - `android/make-single.pl`: `tek-dosya.html` dosyasını kaynaktan üreten Perl betiği (F-Droid tarafında Node gerekmez)
@@ -81,6 +81,15 @@ Paket adı: `com.alideniz.offlinebetterchess`
 | Orta      | Derinlik 2                    | Orta düşünme, hafif sapma                     |
 | Zor       | Derinlik 3                    | Daha uzun düşünme, en iyi hamleye yakın       |
 | Hardcore  | İteratif 4–5 + quiescence     | Belirgin şekilde daha güçlü; ~3–8 sn (≤10 sn) |
+
+## Sürüm 2.4'te eklenenler (özet)
+
+- **Arayüz**: Chess.com tarzı varsayılan görünüm (koyu gri zemin, yeşil tahta ve yeşil düğmeler); eski Okyanus teması kullananlar bir kez yeşil temaya taşınır
+- **Hızlı Oyun kartları**: Bullet (1+0, 2+1), Blitz (3+0, 3+2, 5+0, 5+3), Hızlı (10+0, 15+10), Klasik (20+0) ve Sınırsız; karta dokununca süre seçilir
+- **Yeni uygulama simgesi**: at yerine vezir (launcher ve mağaza ikonu)
+- **Geri alma ayarı**: kapatıldığında açıkta kalacak taş için "Yine de oyna / Vazgeç" sorusu da sorulmaz
+- **Performans**: taş hareketi anında çizilir; hamle analizi ve eğitmen yorumu animasyondan sonra yapılır. Seçim işaretleri tahtayı yeniden kurmaz, geri alma geçmişi daha az kopya tutar
+- Açılış ekranına ve üst başlığa vezir logosu eklendi
 
 ## Sürüm 2.3'te eklenenler (özet)
 

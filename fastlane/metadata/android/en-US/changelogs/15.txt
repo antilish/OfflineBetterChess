@@ -1,0 +1,5 @@
+* Arayüz Chess.com tarzına yenilendi: koyu gri zemin, yeşil tahta ve düğmeler.
+* Hızlı Oyun kartları: Bullet (1+0, 2+1), Blitz (3+0, 3+2, 5+0, 5+3), Hızlı (10+0, 15+10), Klasik (20+0), Sınırsız.
+* Yeni vezir uygulama simgesi.
+* Geri alma önerisi kapalıyken "açıkta kalıyor" sorusu da sorulmaz.
+* Taş oynarken takılma azaltıldı: taş hemen hareket eder, analiz ve eğitmen yorumu sonra gelir.

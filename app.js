@@ -88,13 +88,30 @@
 
   const TIME_CONTROLS = {
     unlimited: { base: null, inc: 0, label: "Sınırsız" },
+    "1+0": { base: 1 * 60 * 1000, inc: 0, label: "1+0" },
+    "2+1": { base: 2 * 60 * 1000, inc: 1000, label: "2+1" },
     "3+0": { base: 3 * 60 * 1000, inc: 0, label: "3+0" },
-    "5+0": { base: 5 * 60 * 1000, inc: 0, label: "5+0" },
-    "10+0": { base: 10 * 60 * 1000, inc: 0, label: "10+0" },
     "3+2": { base: 3 * 60 * 1000, inc: 2 * 1000, label: "3+2" },
+    "5+0": { base: 5 * 60 * 1000, inc: 0, label: "5+0" },
+    "5+3": { base: 5 * 60 * 1000, inc: 3 * 1000, label: "5+3" },
+    "10+0": { base: 10 * 60 * 1000, inc: 0, label: "10+0" },
     "15+10": { base: 15 * 60 * 1000, inc: 10 * 1000, label: "15+10" },
     "20+0": { base: 20 * 60 * 1000, inc: 0, label: "20+0" },
   };
+
+  // Chess.com tarzı hızlı mod kartları: Bullet, Blitz, Rapid, Klasik, Sınırsız.
+  const QUICK_GROUPS = [
+    { key: "bullet", titleKey: "modeBullet", controls: ["1+0", "2+1"],
+      icon: '<path fill="currentColor" d="M12 2c3 4 6 7 6 11a6 6 0 0 1-12 0c0-2 1-4 2-5 0 2 1 3 2 3-1-3 0-6 2-9z"/>' },
+    { key: "blitz", titleKey: "modeBlitz", controls: ["3+0", "3+2", "5+0", "5+3"],
+      icon: '<path fill="currentColor" d="M13 2 4 14h6l-1 8 9-12h-6z"/>' },
+    { key: "rapid", titleKey: "modeRapid", controls: ["10+0", "15+10"],
+      icon: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' },
+    { key: "classical", titleKey: "modeClassical", controls: ["20+0"],
+      icon: '<path fill="currentColor" d="M6 2h12v4l-4 6 4 6v4H6v-4l4-6-4-6z"/>' },
+    { key: "unlimited", titleKey: "modeUnlimited", controls: ["unlimited"],
+      icon: '<path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M12 12c-1.6 2-2.9 4-5.2 4a4 4 0 0 1 0-8c2.3 0 3.6 2 5.2 4zm0 0c1.6 2 2.9 4 5.2 4a4 4 0 0 0 0-8c-2.3 0-3.6 2-5.2 4z"/>' },
+  ];
 
   const I18N = {
     tr: {
@@ -106,6 +123,12 @@
       tagline: "Bilgisayara karşı · çevrimdışı",
       newGame: "Yeni Oyun",
       newGameBtn: "Yeni Oyun",
+      quickPlay: "Hızlı Oyun",
+      modeBullet: "Bullet",
+      modeBlitz: "Blitz",
+      modeRapid: "Hızlı",
+      modeClassical: "Klasik",
+      modeUnlimited: "Sınırsız",
       undo: "Geri Al",
       resign: "Pes et",
       offerDraw: "Beraberlik teklif et",
@@ -169,6 +192,7 @@
       namePlaceholder: "Adınız",
       nameHint: "Lütfen adınızı yazın.",
       welcome: "Hoş geldiniz, {name}",
+      ui_chesscom: "Yeşil (Chess.com)",
       ui_gece: "Gece",
       ui_gunduz: "Gündüz",
       ui_okyanus: "Okyanus",
@@ -178,6 +202,7 @@
       ui_lavanta: "Lavanta",
       ui_buz: "Buz",
       ui_komur: "Kömür",
+      board_chesscom: "Yeşil (Chess.com)",
       board_amber: "Turuncu",
       board_wood: "Ahşap",
       board_forest: "Orman",
@@ -250,7 +275,7 @@
       matchFullscreen: "Maçta tam ekran",
       matchFullscreenHint: "Açıkken maç sırasında yalnız tahta, Deniz ve maç çubuğu görünür.",
       undoSuggest: "Geri alma önerisi",
-      undoSuggestHint: "Yalnız vezir, kale, at veya fil kaybında ve patta geri alma önerilir.",
+      undoSuggestHint: "Açıkken açıkta kalacak taş için sorar ve geri alma önerir. Kapalıyken sormaz.",
       screenFull: "Tam ekran",
       screenNormal: "Küçük ekran",
       playAnyway: "Yine de oyna",
@@ -289,6 +314,12 @@
       tagline: "vs computer · offline",
       newGame: "New Game",
       newGameBtn: "New Game",
+      quickPlay: "Quick Play",
+      modeBullet: "Bullet",
+      modeBlitz: "Blitz",
+      modeRapid: "Rapid",
+      modeClassical: "Classical",
+      modeUnlimited: "Unlimited",
       undo: "Undo",
       resign: "Resign",
       offerDraw: "Offer draw",
@@ -352,6 +383,7 @@
       namePlaceholder: "Your name",
       nameHint: "Please enter your name.",
       welcome: "Welcome, {name}",
+      ui_chesscom: "Green (Chess.com)",
       ui_gece: "Night",
       ui_gunduz: "Day",
       ui_okyanus: "Ocean",
@@ -361,6 +393,7 @@
       ui_lavanta: "Lavender",
       ui_buz: "Ice",
       ui_komur: "Coal",
+      board_chesscom: "Green (Chess.com)",
       board_amber: "Orange",
       board_wood: "Wood",
       board_forest: "Forest",
@@ -433,7 +466,7 @@
       matchFullscreen: "Fullscreen during game",
       matchFullscreenHint: "When on, only the board, Deniz and the game bar show during a match.",
       undoSuggest: "Undo suggestion",
-      undoSuggestHint: "Undo is offered only for a lost queen, rook, knight or bishop, and for stalemate.",
+      undoSuggestHint: "When on, asks about an undefended piece and offers undo. When off, it does not ask.",
       screenFull: "Fullscreen",
       screenNormal: "Windowed",
       playAnyway: "Play anyway",
@@ -709,11 +742,11 @@
   let clockShownSec = "";
 
   let pieceStyle = "classic";
-  let boardTheme = "ocean";
+  let boardTheme = "chesscom";
   let boardSizePct = 100;
-  const UI_THEMES = ["gece", "gunduz", "okyanus", "orman", "gul", "kum", "lavanta", "buz", "komur"];
-  const BOARD_THEMES = ["amber", "wood", "forest", "slate", "mint", "ocean", "rose", "sand", "midnight", "marble", "walnut"];
-  let uiTheme = "okyanus";
+  const UI_THEMES = ["chesscom", "gece", "gunduz", "okyanus", "orman", "gul", "kum", "lavanta", "buz", "komur"];
+  const BOARD_THEMES = ["chesscom", "amber", "wood", "forest", "slate", "mint", "ocean", "rose", "sand", "midnight", "marble", "walnut"];
+  let uiTheme = "chesscom";
   let lang = "tr";
   let playerName = "";
   let bgImage = "";
@@ -1442,12 +1475,12 @@
   }
 
   // Kök hamlelerin hepsini puanlar (oynayan tarafın bakışıyla), iyiden kötüye sıralar.
-  function scoreRootMoves(color, depth, opts) {
-    const moves = orderMoves(allLegalMoves(color), board);
+  function scoreRootMoves(color, depth, opts, b = board, cast = castling, epSq = ep) {
+    const moves = orderMoves(allLegalMoves(color, b, cast, epSq), b);
     const out = [];
     const d = Math.max(1, depth);
     for (const m of moves) {
-      const res = applyMoveOn(board, castling, ep, m, color);
+      const res = applyMoveOn(b, cast, epSq, m, color);
       const child = minimax(res.board, res.castling, res.ep, d - 1, -Infinity, Infinity, color === "b", opp(color), opts || { quiescence: true });
       out.push({ move: m, score: color === "w" ? child.score : -child.score });
     }
@@ -1468,8 +1501,8 @@
   }
 
   // Hamle notu: chess.com benzeri ölçütler (santipiyon kaybına göre).
-  function analyseQuality(played, color) {
-    const root = scoreRootMoves(color, 1, { quiescence: true });
+  function analyseQuality(played, color, b = board, cast = castling, epSq = ep) {
+    const root = scoreRootMoves(color, 1, { quiescence: true }, b, cast, epSq);
     if (!root.length) return { key: "good", bestMove: null };
 
     const best = root[0];
@@ -1477,8 +1510,8 @@
     const playedScore = mine ? mine.score : best.score;
     const loss = Math.max(0, best.score - playedScore);
 
-    const before = materialBalance(board, color);
-    const after = materialBalance(applyMoveOn(board, castling, ep, played, color).board, color);
+    const before = materialBalance(b, color);
+    const after = materialBalance(applyMoveOn(b, cast, epSq, played, color).board, color);
     const sacrifice = before - after >= 100;
     const isBest = sameMove(played, best.move);
 
@@ -1696,6 +1729,11 @@
       if (p.boardTheme && BOARD_THEMES.includes(p.boardTheme)) boardTheme = p.boardTheme;
       if (typeof p.boardSizePct === "number" && isFinite(p.boardSizePct)) boardSizePct = clampBoardSize(p.boardSizePct);
       if (p.uiTheme && UI_THEMES.includes(p.uiTheme)) uiTheme = p.uiTheme;
+      // Eski varsayılan (okyanus/mavi) kullanıcısını bir kez Chess.com yeşiline taşı.
+      if ((p.uiVersion || 1) < 2) {
+        if (uiTheme === "okyanus") uiTheme = "chesscom";
+        if (boardTheme === "ocean") boardTheme = "chesscom";
+      }
       if (typeof p.showCoords === "boolean") showCoords = p.showCoords;
       if (typeof p.soundEnabled === "boolean") soundEnabled = p.soundEnabled;
       if (typeof p.boardFlippedManual === "boolean") boardFlippedManual = p.boardFlippedManual;
@@ -1713,6 +1751,7 @@
 
   function savePrefs() {
     const data = {
+      uiVersion: 2,
       pieceStyle,
       boardTheme,
       boardSizePct,
@@ -1980,12 +2019,69 @@
     updateCoachVisibility();
     $("difficulty").value = difficulty;
     $("timeControl").value = timeControlKey;
+    syncQuickModes();
     $("playerColor").value = playerColor;
     document.body.dataset.theme = boardTheme;
     document.body.dataset.uiTheme = uiTheme;
     document.body.dataset.pieces = pieceStyle;
     document.body.classList.toggle("hide-coords", !showCoords);
     applyBackground();
+  }
+
+  /* ---------- Hızlı mod kartları ---------- */
+  function renderQuickModes() {
+    const wrap = $("quickModes");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    for (const g of QUICK_GROUPS) {
+      const group = document.createElement("div");
+      group.className = "mode-group";
+      const head = document.createElement("div");
+      head.className = "mode-head";
+      const icon = document.createElement("span");
+      icon.className = "mode-icon";
+      icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + g.icon + "</svg>";
+      const title = document.createElement("span");
+      title.textContent = t(g.titleKey);
+      head.appendChild(icon);
+      head.appendChild(title);
+      const grid = document.createElement("div");
+      grid.className = "mode-grid";
+      for (const key of g.controls) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mode-card" + (key === "unlimited" ? " wide" : "");
+        btn.dataset.tc = key;
+        btn.textContent = key === "unlimited" ? t("modeUnlimited") : key;
+        btn.addEventListener("click", () => selectTimeControl(key));
+        grid.appendChild(btn);
+      }
+      group.appendChild(head);
+      group.appendChild(grid);
+      wrap.appendChild(group);
+    }
+    syncQuickModes();
+  }
+
+  function syncQuickModes() {
+    const wrap = $("quickModes");
+    if (!wrap) return;
+    wrap.querySelectorAll(".mode-card").forEach((btn) => {
+      const on = btn.dataset.tc === timeControlKey;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function selectTimeControl(key) {
+    if (!TIME_CONTROLS[key]) return;
+    timeControlKey = key;
+    const sel = $("timeControl");
+    if (sel) sel.value = key;
+    savePrefs();
+    syncQuickModes();
+    if (!moveRecords.length) newGame();
+    else syncClockDisplay();
   }
 
   function saveUndo() {
@@ -1997,7 +2093,7 @@
       halfmove,
       fullmove,
       lastMove: lastMove ? JSON.parse(JSON.stringify(lastMove)) : null,
-      moveRecords: moveRecords.map((r) => ({ ...r, move: { ...r.move, from: { ...r.move.from }, to: { ...r.move.to } } })),
+      moveRecords: moveRecords.slice(),
       positionHistory: positionHistory.slice(),
       gameOver,
       endReason,
@@ -2100,7 +2196,7 @@
     const legal = allLegalMoves(color).some((m) => sameMove(m, move));
     if (!legal) return false;
 
-    if (!byBot && coachEnabled && !coachForceMove) {
+    if (!byBot && coachEnabled && !coachForceMove && undoOfferOn) {
       const warn = hangingWarningFor(move, color);
       if (warn) {
         selected = null;
@@ -2135,16 +2231,13 @@
     const beforeCast = { ...castling };
     const beforeEp = ep ? { ...ep } : null;
     const beforeEval = evaluate(board);
-    const judgement = analyseQuality(move, color);
-    let afterBest = beforeEval;
-    if (judgement.bestMove) {
-      afterBest = evaluate(applyMoveOn(beforeBoard, beforeCast, beforeEp, judgement.bestMove, color).board);
-    }
-
     saveUndo();
 
     const notationBase = algebraic(move, board, color, castling, ep);
     const res = applyMoveOn(board, castling, ep, move, color);
+    const postBoard = res.board;
+    const postCast = { ...res.castling };
+    const postEp = res.ep ? { ...res.ep } : null;
     board = res.board;
     castling = res.castling;
     ep = res.ep;
@@ -2155,14 +2248,14 @@
     const nextMoves = allLegalMoves(next);
     if (inCheck(next)) notation += nextMoves.length ? "+" : "#";
 
-    const quality = { key: judgement.key };
+    const quality = { key: "" };
     const record = {
       notation,
       color,
       quality,
       beforeEval,
       afterEval: afterPlayed,
-      bestNotation: judgement.bestMove ? algebraic(judgement.bestMove, beforeBoard, color, beforeCast, beforeEp) : "—",
+      bestNotation: "—",
       captured: res.captured,
       move: {
         from: { ...move.from },
@@ -2210,12 +2303,10 @@
       if (cp) ghost = { r: move.to.r, c: move.to.c, c: cp.c, t: cp.t };
     }
 
-    updateAnalysis(record);
     checkGameEnd();
     render();
 
     if (!gameOver) {
-      coachAfterMove(record, judgement);
       startClockFor(turn);
       maybeBotTurn();
     } else {
@@ -2223,6 +2314,25 @@
     }
     runMoveAnimation({ segments, ghost });
     saveGame();
+
+    // Ağır değerlendirme ve eğitmen yorumu, taş hareketi ekrana çizildikten sonra yapılır.
+    window.setTimeout(() => {
+      if (!moveRecords.includes(record) || record.quality.key) return;
+      const judgement = analyseQuality(move, color, beforeBoard, beforeCast, beforeEp);
+      record.quality = { key: judgement.key };
+      record.bestNotation = judgement.bestMove
+        ? algebraic(judgement.bestMove, beforeBoard, color, beforeCast, beforeEp)
+        : "—";
+      updateAnalysis(record);
+      if (gameOver) buildEndReport();
+      if (reviewIndex === null && moveRecords[moveRecords.length - 1] === record) {
+        renderMoveList();
+        addMoveBadge(record);
+      }
+      if (!gameOver && moveRecords[moveRecords.length - 1] === record) {
+        coachAfterMove(record, judgement, { board: postBoard, castling: postCast, ep: postEp });
+      }
+    }, 30);
     return true;
   }
 
@@ -2526,8 +2636,7 @@
     const before = hangingSquares(board, color);
     const res = applyMoveOn(board, castling, ep, move, color);
     const enemy = opp(color);
-    const enemyMoves = allLegalMoves(enemy, res.board, res.castling, res.ep);
-    if (inCheck(enemy, res.board) && !enemyMoves.length) return null; // mat oluyorsa uyarma
+    if (inCheck(enemy, res.board) && !allLegalMoves(enemy, res.board, res.castling, res.ep).length) return null; // mat oluyorsa uyarma
     const after = hangingSquares(res.board, color);
     let worst = null;
     for (const k in after) {
@@ -2573,15 +2682,18 @@
     return worst;
   }
 
-  function coachAfterMove(record, judgement) {
+  function coachAfterMove(record, judgement, pos) {
     if (!coachEnabled) return;
+    const cb = pos ? pos.board : board;
+    const cc = pos ? pos.castling : castling;
+    const ce = pos ? pos.ep : ep;
     if (record.byBot) {
       const botKey = record.quality.key;
       if (botKey === "mistake" || botKey === "blunder") {
         coachTrash("bot");
         return;
       }
-      const forPlayer = playerColor === "w" ? evaluate(board) : -evaluate(board);
+      const forPlayer = playerColor === "w" ? evaluate(cb) : -evaluate(cb);
       if (forPlayer >= 150 && Math.random() < 0.3) { coachTrash("bot"); return; }
       if (forPlayer <= -250 && Math.random() < 0.3) { coachTrash("player"); return; }
       coachShow("bot");
@@ -2590,7 +2702,7 @@
     const key = record.quality.key;
     // Geri alma önerisi yalnızca at/fil/kale/vezir kaybında (ve patta) ve ayar açıksa.
     const canUndo = undoOfferOn && undoStack.length > 0;
-    const lostPiece = canUndo && immediateMaterialGain(board, castling, ep, record.color) >= 150;
+    const lostPiece = canUndo && immediateMaterialGain(cb, cc, ce, record.color) >= 150;
     if (lostPiece) {
       coachShow("mistake", {
         prefixKey: "coachMistakeWhy",
@@ -2855,7 +2967,7 @@
     halfmove = restored.halfmove;
     fullmove = restored.fullmove;
     lastMove = restored.lastMove;
-    moveRecords = restored.moveRecords;
+    moveRecords = restored.moveRecords.slice();
     positionHistory = Array.isArray(restored.positionHistory) ? restored.positionHistory.slice() : [repetitionKey()];
     gameOver = restored.gameOver;
     endReason = restored.endReason;
@@ -3182,17 +3294,7 @@
       }
     }
 
-    moveListEl.innerHTML = "";
-    for (let i = 0; i < moveRecords.length; i += 2) {
-      const w = moveRecords[i];
-      const b = moveRecords[i + 1];
-      const li = document.createElement("li");
-      li.className = w.quality.key;
-      li.textContent =
-        (i / 2 + 1) + ". " + w.notation +
-        (b ? "  " + b.notation : "");
-      moveListEl.appendChild(li);
-    }
+    renderMoveList();
 
     const byW = [];
     const byB = [];
@@ -3213,6 +3315,51 @@
     }
     syncActionButtons();
     if (matchStatusEl) matchStatusEl.textContent = statusText.textContent;
+  }
+
+  function renderMoveList() {
+    moveListEl.innerHTML = "";
+    for (let i = 0; i < moveRecords.length; i += 2) {
+      const w = moveRecords[i];
+      const b = moveRecords[i + 1];
+      const li = document.createElement("li");
+      li.className = w.quality.key || "";
+      li.textContent =
+        (i / 2 + 1) + ". " + w.notation +
+        (b ? "  " + b.notation : "");
+      moveListEl.appendChild(li);
+    }
+  }
+
+  function addMoveBadge(record) {
+    const key = record && record.quality && record.quality.key;
+    if (!key || !BADGE[key]) return;
+    const to = record.move.to;
+    const sq = boardEl.querySelector('.sq[data-r="' + to.r + '"][data-c="' + to.c + '"]');
+    if (!sq || sq.querySelector(".badge")) return;
+    const bd = document.createElement("span");
+    bd.className = "badge " + key;
+    bd.textContent = BADGE[key];
+    sq.appendChild(bd);
+  }
+
+  // Seçim ve yasal hamle işaretlerini tahtayı yeniden kurmadan günceller.
+  function refreshSelectionMarks() {
+    if (reviewSnapshot()) return;
+    const cells = boardEl.querySelectorAll(".sq");
+    for (const sq of cells) {
+      const r = Number(sq.dataset.r);
+      const c = Number(sq.dataset.c);
+      sq.classList.toggle("selected", !!(selected && selected.r === r && selected.c === c));
+      const old = sq.querySelectorAll(".dot, .capture-ring");
+      for (const el of old) el.remove();
+      const legal = legalForSelected.find((m) => m.to.r === r && m.to.c === c);
+      if (legal) {
+        const mark = document.createElement("span");
+        mark.className = (board[r][c] || legal.enPassant) ? "capture-ring" : "dot";
+        sq.insertBefore(mark, sq.firstChild);
+      }
+    }
   }
 
   function fillCaptured(el, list) {
@@ -3245,7 +3392,7 @@
     e.dataTransfer.setData("text/plain", r + "," + c);
     e.dataTransfer.effectAllowed = "move";
     if (e.target.classList) e.target.classList.add("dragging");
-    render();
+    refreshSelectionMarks();
   }
 
   function onDragEnd(e) {
@@ -3275,12 +3422,12 @@
       if (p && p.c === playerColor) {
         selected = { r, c };
         legalForSelected = allLegalMoves(turn).filter((m) => m.from.r === r && m.from.c === c);
-        render();
+        refreshSelectionMarks();
         return;
       }
       selected = null;
       legalForSelected = [];
-      render();
+      refreshSelectionMarks();
       return;
     }
 
@@ -3288,7 +3435,7 @@
     if (p && p.c === playerColor) {
       selected = { r, c };
       legalForSelected = allLegalMoves(turn).filter((m) => m.from.r === r && m.from.c === c);
-      render();
+      refreshSelectionMarks();
     }
   }
 
@@ -3300,7 +3447,7 @@
     if (!candidates.length) {
       selected = null;
       legalForSelected = [];
-      render();
+      refreshSelectionMarks();
       return;
     }
     const needsPromo = candidates.some((m) => m.promo);
@@ -3411,6 +3558,7 @@
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
     updateGreeting();
+    renderQuickModes();
     applyBackground();
     syncStartButton();
     syncMatchView();
@@ -3585,9 +3733,7 @@
     savePrefs();
   });
   $("timeControl").addEventListener("change", () => {
-    timeControlKey = $("timeControl").value;
-    savePrefs();
-    if (!moveRecords.length) newGame();
+    selectTimeControl($("timeControl").value);
   });
   $("pieceStyle").addEventListener("change", () => {
     pieceStyle = $("pieceStyle").value;

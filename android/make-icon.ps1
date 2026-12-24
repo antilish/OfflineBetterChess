@@ -32,7 +32,7 @@ function New-Icon {
     $ibrush = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#f3e6d8'))
     $g.FillRectangle($ibrush, $inner, $inner, $size - 2 * $inner, $size - 2 * $inner)
 
-    # At simgesi (♞)
+    # Vezir simgesi (♛)
     $fontSize = [single]($size * 0.62)
     $font = New-Object System.Drawing.Font('Segoe UI Symbol', $fontSize, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
     $sf = New-Object System.Drawing.StringFormat
@@ -40,7 +40,7 @@ function New-Icon {
     $sf.LineAlignment = [System.Drawing.StringAlignment]::Center
     $rect = New-Object System.Drawing.RectangleF 0, ([single]($size * 0.02)), $size, $size
     $txtBrush = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#1b130d'))
-    $g.DrawString([char]0x265E, $font, $txtBrush, $rect, $sf)
+    $g.DrawString([char]0x265B, $font, $txtBrush, $rect, $sf)
 
     $bmp.Save($out, [System.Drawing.Imaging.ImageFormat]::Png)
     $g.Dispose(); $bmp.Dispose(); $brush.Dispose(); $ibrush.Dispose(); $txtBrush.Dispose(); $font.Dispose()

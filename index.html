@@ -6,9 +6,10 @@
   <title>OfflineBetterChess — Bilgisayara Karşı</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="intro-open" data-ui-theme="okyanus" data-theme="ocean" data-pieces="classic">
+<body class="intro-open" data-ui-theme="chesscom" data-theme="chesscom" data-pieces="classic">
   <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
     <div class="intro-box">
+      <div class="intro-logo" aria-hidden="true">♛</div>
       <p id="introWelcome" class="intro-welcome" hidden></p>
       <h1 id="introTitle" class="intro-title">OfflineBetterChess</h1>
       <p class="intro-sub" data-i18n="introSub">Bilgisayara karşı oyna</p>
@@ -34,14 +35,33 @@
   <div class="app">
     <header class="header">
       <div class="brand">
-        <h1>OfflineBetterChess</h1>
-        <p class="subtitle" data-i18n="tagline">Bilgisayara karşı · çevrimdışı</p>
+        <span class="brand-mark" aria-hidden="true">♛</span>
+        <div class="brand-text">
+          <h1>OfflineBetterChess</h1>
+          <p class="subtitle" data-i18n="tagline">Bilgisayara karşı · çevrimdışı</p>
+        </div>
       </div>
       <p id="headerGreeting" class="greeting" hidden></p>
     </header>
 
     <main id="pageGame" class="main">
       <aside class="panel panel-left">
+        <section class="card">
+          <h2 data-i18n="quickPlay">Hızlı Oyun</h2>
+          <div id="quickModes" class="quick-modes"></div>
+          <select id="timeControl" class="sr-only" tabindex="-1" aria-hidden="true">
+            <option value="unlimited" data-i18n="tcUnlimited">Sınırsız</option>
+            <option value="1+0">1+0</option>
+            <option value="2+1">2+1</option>
+            <option value="3+0">3+0</option>
+            <option value="3+2">3+2</option>
+            <option value="5+0" selected>5+0</option>
+            <option value="5+3">5+3</option>
+            <option value="10+0">10+0</option>
+            <option value="15+10">15+10</option>
+            <option value="20+0">20+0</option>
+          </select>
+        </section>
         <section class="card">
           <h2 data-i18n="newGame">Yeni Oyun</h2>
           <label class="field">
@@ -58,18 +78,6 @@
               <option value="medium" selected data-i18n="diffMedium">Orta</option>
               <option value="hard" data-i18n="diffHard">Zor</option>
               <option value="hardcore" data-i18n="diffHardcore">Hardcore</option>
-            </select>
-          </label>
-          <label class="field">
-            <span data-i18n="time">Süre</span>
-            <select id="timeControl">
-              <option value="unlimited" data-i18n="tcUnlimited">Sınırsız</option>
-              <option value="3+0">3+0</option>
-              <option value="3+2">3+2</option>
-              <option value="5+0" selected>5+0</option>
-              <option value="10+0">10+0</option>
-              <option value="15+10">15+10</option>
-              <option value="20+0">20+0</option>
             </select>
           </label>
           <div class="btn-row">
@@ -226,6 +234,7 @@
           <label class="field">
             <span data-i18n="uiTheme">Uygulama teması</span>
             <select id="uiTheme">
+              <option value="chesscom" data-i18n="ui_chesscom">Yeşil (Chess.com)</option>
               <option value="gece" data-i18n="ui_gece">Gece</option>
               <option value="gunduz" data-i18n="ui_gunduz">Gündüz</option>
               <option value="okyanus" data-i18n="ui_okyanus">Okyanus</option>
@@ -240,6 +249,7 @@
           <label class="field">
             <span data-i18n="boardTheme">Tahta teması</span>
             <select id="boardTheme">
+              <option value="chesscom" data-i18n="board_chesscom">Yeşil (Chess.com)</option>
               <option value="amber" data-i18n="board_amber">Turuncu</option>
               <option value="wood" data-i18n="board_wood">Ahşap</option>
               <option value="forest" data-i18n="board_forest">Orman</option>

@@ -12,37 +12,60 @@
   --radius: 12px;
   --radius-sm: 8px;
 
-  /* Varsayılan tahta: Turuncu */
-  --light-sq: #f3e6d8;
-  --dark-sq: #e07a3a;
-  --board-ring: #4a3426;
-  --highlight: rgba(255, 214, 90, 0.42);
-  --last-move: rgba(86, 148, 255, 0.36);
+  /* Varsayılan tahta: Chess.com yeşili */
+  --light-sq: #eeeed2;
+  --dark-sq: #769656;
+  --board-ring: #3d3a37;
+  --highlight: rgba(255, 255, 51, 0.5);
+  --last-move: rgba(255, 255, 51, 0.5);
   --check: rgba(226, 66, 66, 0.5);
   --legal: rgba(20, 20, 20, 0.36);
 
-  /* Varsayılan uygulama teması: Gece */
-  --bg: #12110f;
-  --panel: #1b1916;
-  --panel-2: #242019;
-  --panel-border: #302c26;
-  --text: #f2efe9;
-  --muted: #9c958a;
-  --accent: #e07a3a;
-  --accent-dark: #c7622a;
-  --accent-soft: #f0a472;
+  /* Varsayılan uygulama teması: Chess.com */
+  --bg: #312e2b;
+  --panel: #262421;
+  --panel-2: #2f2d2a;
+  --panel-border: #3d3a37;
+  --text: #f5f5f5;
+  --muted: #b3b0ac;
+  --accent: #81b64c;
+  --accent-dark: #6aa03e;
+  --accent-soft: #a3d160;
   --on-accent: #ffffff;
-  --hover: #2a251f;
+  --hover: #3a3835;
   --danger: #e86a6a;
-  --good: #63c286;
+  --good: #81b64c;
   --ok: #d4b03c;
-  --bad: #e08a5a;
-  --ring: rgba(224, 122, 58, 0.35);
-  --overlay: rgba(10, 9, 8, 0.6);
-  --scrim: rgba(18, 17, 15, 0.8);
+  --bad: #e0915f;
+  --ring: rgba(129, 182, 76, 0.4);
+  --overlay: rgba(18, 17, 16, 0.65);
+  --scrim: rgba(49, 46, 43, 0.82);
 }
 
-/* ---------- Uygulama temaları (9) ---------- */
+body[data-ui-theme="chesscom"] {
+  --bg: #312e2b;
+  --panel: #262421;
+  --panel-2: #2f2d2a;
+  --panel-border: #3d3a37;
+  --text: #f5f5f5;
+  --muted: #b3b0ac;
+  --accent: #81b64c;
+  --accent-dark: #6aa03e;
+  --accent-soft: #a3d160;
+  --on-accent: #ffffff;
+  --hover: #3a3835;
+  --danger: #e86a6a;
+  --good: #81b64c;
+  --ok: #d4b03c;
+  --bad: #e0915f;
+  --ring: rgba(129, 182, 76, 0.4);
+  --overlay: rgba(18, 17, 16, 0.65);
+  --scrim: rgba(49, 46, 43, 0.82);
+  --highlight: rgba(255, 255, 51, 0.5);
+  --last-move: rgba(255, 255, 51, 0.5);
+}
+
+/* ---------- Uygulama temaları (10) ---------- */
 body[data-ui-theme="gece"] {
   --bg: #12110f;
   --panel: #1b1916;
@@ -232,7 +255,13 @@ body[data-ui-theme="komur"] {
   --scrim: rgba(14, 14, 16, 0.82);
 }
 
-/* ---------- Tahta temaları (11) ---------- */
+/* ---------- Tahta temaları (12) ---------- */
+body[data-theme="chesscom"] {
+  --light-sq: #eeeed2;
+  --dark-sq: #769656;
+  --board-ring: #3d3a37;
+}
+
 body[data-theme="amber"] {
   --light-sq: #f3e6d8;
   --dark-sq: #e07a3a;
@@ -504,16 +533,60 @@ body.has-bg .intro {
   display: none;
 }
 
+/* ---------- Chess.com tarzı logo ve hızlı modlar ---------- */
+.intro-logo {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pieces);
+  font-size: 2.6rem;
+  line-height: 1;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.2);
+}
+
 /* ---------- Üst başlık ---------- */
 .header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1rem;
   flex-wrap: wrap;
   margin-bottom: 1rem;
   padding-bottom: 0.8rem;
   border-bottom: 1px solid var(--panel-border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.brand-mark {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pieces);
+  font-size: 1.55rem;
+  line-height: 1;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.brand-text {
+  min-width: 0;
 }
 
 .brand h1 {
@@ -665,6 +738,7 @@ body.has-bg .intro {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on-accent);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22);
 }
 
 .btn.primary:hover {
@@ -733,6 +807,84 @@ body.has-bg .intro {
   margin: 0;
   font-size: 0.78rem;
   color: var(--muted);
+}
+
+/* ---------- Hızlı modlar (Bullet / Blitz / Rapid) ---------- */
+.quick-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.mode-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mode-head {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mode-icon {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+}
+
+.mode-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.mode-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0.4rem 0.45rem;
+  background: var(--panel-2);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.12s, background-color 0.12s;
+}
+
+.mode-card:hover {
+  border-color: var(--accent);
+  background: var(--hover);
+}
+
+.mode-card.active {
+  border-color: var(--accent);
+  background: var(--hover);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--accent-soft);
+}
+
+.mode-card.wide {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
 }
 
 /* ---------- Saat ---------- */
